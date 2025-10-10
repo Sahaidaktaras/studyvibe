@@ -1,0 +1,57 @@
+import 'package:provider/provider.dart';
+import 'package:provider/single_child_widget.dart';
+
+//repository
+import '../data/repositories/auth/auth_repository_dev.dart';
+import '../data/repositories/auth/auth_repository.dart';
+
+import '../data/services/local/local_data_service.dart';
+
+import '../data/services/local/local_data_service.dart';
+import '../ui/home/view_models/home_view_model.dart';
+import '../ui/calendar/view_models/calendar_view_model.dart';
+import '../ui/auth/login/view_models/login_view_model.dart';
+import '../ui/auth/login/widgets/login_screen.dart';
+import '../ui/settings/view_models/settings_view_model.dart';
+import '../ui/materials/view_models/materials_view_model.dart';
+import '../ui/stud_space/view_models/stud_space_view_model.dart';
+import '../ui/profile/view_models/profile_view_model.dart';
+
+// List<ChangeNotifierProvider> configureDependencies() {
+//   return [
+//     ChangeNotifierProvider(create: (_) => HomeViewModel()),
+//     ChangeNotifierProvider(create: (_) => CalendarViewModel()),
+//
+//     ChangeNotifierProvider(create: (_) => SettingsViewModel()),
+//     ChangeNotifierProvider(create: (_) => MaterialsViewModel()),
+//     ChangeNotifierProvider(create: (_) => StudSpaceViewModel()),
+//     ChangeNotifierProvider(create: (_) => ProfileViewModel()),
+//   ];
+// }
+/// Shared providers for all configurations.
+List<SingleChildWidget> _sharedProviders = [
+  // Provider(
+  //   lazy: true,
+  //   create: (context) => BookingCreateUseCase(
+  //     destinationRepository: context.read(),
+  //     activityRepository: context.read(),
+  //     bookingRepository: context.read(),
+  //   ),
+  // ),
+  // Provider(
+  //   lazy: true,
+  //   create: (context) => BookingShareUseCase.withSharePlus(),
+  // ),
+];
+
+
+List<SingleChildWidget> get providersLocal {
+return[
+
+  ChangeNotifierProvider.value(value: AuthRepositoryDev() as AuthRepository),
+  ChangeNotifierProvider(create: (_) => HomeViewModel()),
+  Provider.value(value: LocalDataService()),
+
+];
+
+}
