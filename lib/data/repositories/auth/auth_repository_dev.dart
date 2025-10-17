@@ -7,6 +7,8 @@ import 'auth_repository.dart';
 
 class AuthRepositoryDev extends AuthRepository {
   /// User is always authenticated in dev scenarios
+  ///now, always return false
+  ///only for first version;
   @override
   Future<bool> get isAuthenticated => Future.value(true);
 

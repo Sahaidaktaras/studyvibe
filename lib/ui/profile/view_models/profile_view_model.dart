@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
 
 class ProfileViewModel with ChangeNotifier {
-  String get title => 'Профіль';
+  String get title => 'PROFILE';
 }

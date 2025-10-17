@@ -7,7 +7,9 @@ import '../view_models/materials_view_model.dart';
 import '../../../config/assets.dart';
 
 class MaterialsScreen extends StatelessWidget {
-  const MaterialsScreen({super.key});
+  const MaterialsScreen({super.key, required this.viewModel});
+
+  final MaterialsViewModel viewModel;
 
   @override
   Widget build(BuildContext context) {
@@ -15,31 +17,33 @@ class MaterialsScreen extends StatelessWidget {
       builder: (context, viewModel, child) {
         return Scaffold(
           appBar: AppBar(
-            title: Text(
-              viewModel.title,
-              style: GoogleFonts.roboto(fontSize: 24),
-            ),
-          ),
-          body: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+            title: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SvgPicture.asset(
-                  AppAssets.iconSvg,
-                  width: 50,
-                  height: 50,
+                Container(
+                  alignment: Alignment.centerLeft,
+                  child: RichText(
+                    text: TextSpan(
+                      text: 'StudyVibe',
+                      style: GoogleFonts.schoolbell(
+                        fontSize: 27,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  'Екран Матеріали',
-                  style: GoogleFonts.roboto(fontSize: 20),
-                ),
-                const SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: () => context.go('/stud_space'),
-                  child: Text(
-                    'Перейти до StudSpace',
-                    style: GoogleFonts.roboto(),
+                Container(
+                  alignment: Alignment.centerRight,
+                  child: RichText(
+                    textAlign: TextAlign.right,
+                    overflow: TextOverflow.ellipsis,
+                    text: TextSpan(
+                      text: viewModel.title,
+                      style: GoogleFonts.pangolin(
+                        fontSize: 24,
+                        color: Colors.black,
+                      ),
+                    ),
                   ),
                 ),
               ],

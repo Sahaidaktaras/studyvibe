@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:google_fonts/google_fonts.dart';
 import '../../../../routing/routes.dart';
 import '../../../core/localization/applocalization.dart';
 import '../../../core/themes/dimens.dart';
 import '../view_models/login_view_model.dart';
-import 'tilted_cards.dart';
-
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, required this.viewModel});
@@ -18,26 +16,16 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _email = TextEditingController(
-    text: 'email@example.com',
-  );
-  final TextEditingController _password = TextEditingController(
-    text: 'password',
-  );
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
+
 
   @override
   void initState() {
     super.initState();
     widget.viewModel.login.addListener(_onResult);
-
   }
 
-  @override
-  void didUpdateWidget(covariant LoginScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    oldWidget.viewModel.login.removeListener(_onResult);
-    widget.viewModel.login.addListener(_onResult);
-  }
   @override
   void dispose() {
     widget.viewModel.login.removeListener(_onResult);
@@ -46,40 +34,151 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final width = MediaQuery.of(context).size.width;
+
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      appBar: AppBar(
+        elevation: 0,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const TiltedCards(),
-            Padding(
-              padding: Dimens.of(context).edgeInsetsScreenSymmetric,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  TextField(controller: _email),
-                  const SizedBox(height: Dimens.paddingVertical),
-                  TextField(controller: _password, obscureText: true),
-                  const SizedBox(height: Dimens.paddingVertical),
-                  ListenableBuilder(
-                    listenable: widget.viewModel.login,
-                    builder: (context, _) {
-                      return FilledButton(
-                        onPressed: () {
-                          widget.viewModel.login.execute((
-                          _email.value.text,
-                          _password.value.text,
-                          ));
-                        },
-                        child: Text(AppLocalization.of(context).login),
-                      );
-                    },
-                  ),
-                ],
+            Text(
+              'StudyVibe',
+              style: GoogleFonts.schoolbell(
+                fontSize: 28,
+                color: Colors.black,
+              ),
+            ),
+            Text(
+              widget.viewModel.title,
+              style: GoogleFonts.pangolin(
+                fontSize: 24,
+                color: Colors.black,
               ),
             ),
           ],
+        ),
+      ),
+      backgroundColor: Colors.white,
+      body: Column(
+        children: [
+
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: width > 600 ? width * 0.3 : 32,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const Text(
+                      "LOGIN",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+
+                    // Email field
+                    _buildRoundedTextField(
+                      controller: _email,
+                      hint: "Email",
+                      obscure: false,
+                    ),
+                    const SizedBox(height: 12),
+
+                    // Password field
+                    _buildRoundedTextField(
+                      controller: _password,
+                      hint: "Password",
+                      obscure: true,
+                    ),
+                    const SizedBox(height: 20),
+
+                    // GO button
+                    SizedBox(
+                      width: double.infinity,
+                      height: 40,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.orangeAccent.shade700,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                        onPressed: () {
+                          widget.viewModel.login.execute((
+                          _email.text,
+                          _password.text,
+                          ));
+                        },
+                        child: const Text(
+                          "GO",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    // "Don't have account" link
+                    GestureDetector(
+                      onTap: () {
+                       // context.go(AppRoutes.signup);
+                      },
+                      child: const Text(
+                        "I don't have an account.",
+                        style: TextStyle(
+                          color: Colors.blue,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRoundedTextField({
+    required TextEditingController controller,
+    required String hint,
+    required bool obscure,
+  }) {
+    return TextField(
+      controller: controller,
+      obscureText: obscure,
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: const TextStyle(
+          color: Colors.grey,
+          fontStyle: FontStyle.italic,
+        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        filled: true,
+        fillColor: Colors.white,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: const BorderSide(color: Colors.black26),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: const BorderSide(color: Colors.orangeAccent),
         ),
       ),
     );
@@ -89,9 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (widget.viewModel.login.completed) {
       widget.viewModel.login.clearResult();
       context.go(AppRoutes.home);
-    }
-
-    if (widget.viewModel.login.error) {
+    } else if (widget.viewModel.login.error) {
       widget.viewModel.login.clearResult();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -99,8 +196,8 @@ class _LoginScreenState extends State<LoginScreen> {
           action: SnackBarAction(
             label: AppLocalization.of(context).tryAgain,
             onPressed: () => widget.viewModel.login.execute((
-            _email.value.text,
-            _password.value.text,
+            _email.text,
+            _password.text,
             )),
           ),
         ),

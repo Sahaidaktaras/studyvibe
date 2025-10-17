@@ -17,6 +17,22 @@ import '../ui/materials/view_models/materials_view_model.dart';
 import '../ui/stud_space/view_models/stud_space_view_model.dart';
 import '../ui/profile/view_models/profile_view_model.dart';
 
+List<SingleChildWidget> get providersLocal {
+  return[
+
+
+    ChangeNotifierProvider.value(value: AuthRepositoryDev() as AuthRepository),
+    ChangeNotifierProvider(create: (_) => HomeViewModel()),
+    ChangeNotifierProvider(create: (_) => CalendarViewModel()),
+    ChangeNotifierProvider(create: (_) => SettingsViewModel()),
+    ChangeNotifierProvider(create: (_) => StudSpaceViewModel()),
+    ChangeNotifierProvider(create: (_) => MaterialsViewModel()),
+    ChangeNotifierProvider(create: (_) => ProfileViewModel()),
+
+  ];
+
+}
+
 // List<ChangeNotifierProvider> configureDependencies() {
 //   return [
 //     ChangeNotifierProvider(create: (_) => HomeViewModel()),
@@ -42,16 +58,6 @@ List<SingleChildWidget> _sharedProviders = [
   //   lazy: true,
   //   create: (context) => BookingShareUseCase.withSharePlus(),
   // ),
-];
-
-
-List<SingleChildWidget> get providersLocal {
-return[
-
-  ChangeNotifierProvider.value(value: AuthRepositoryDev() as AuthRepository),
-  ChangeNotifierProvider(create: (_) => HomeViewModel()),
-  Provider.value(value: LocalDataService()),
 
 ];
 
-}
