@@ -20,6 +20,7 @@ class AppLocalization {
     'stud_space': 'Study Space',
     'profile': 'Profile',
     'settings': 'Settings',
+    'addGoal': 'Add goal',
   };
   static const _stringsUk = <String, String>{
     'studyVibe': 'StudyVibe',
@@ -32,6 +33,8 @@ class AppLocalization {
     'stud_space': 'Навчальний простір',
     'profile': 'Профіль',
     'settings': 'Налаштування',
+    'addGoal': 'Додати ціль',
+
   };
 
   Map<String, String> get _strings => locale.languageCode == 'uk' ? _stringsUk : _stringsEn;
@@ -48,6 +51,7 @@ class AppLocalization {
   String get profile => _get('profile', _strings);
   String get calendar => _get('calendar', _strings);
   String get settings => _get('settings', _strings);
+  String get addGoal => _get('add_goal', _strings);
 
   String nameTrips(String name) => _get('nameTrips', _strings).replaceAll('{name}', name);
 

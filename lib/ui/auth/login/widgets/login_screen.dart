@@ -5,6 +5,7 @@ import '../../../../routing/routes.dart';
 import '../../../core/localization/applocalization.dart';
 import '../../../core/themes/dimens.dart';
 import '../view_models/login_view_model.dart';
+import '../../../custom_app_bar/widgets/custom_app_bar.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, required this.viewModel});
@@ -38,28 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final width = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'StudyVibe',
-              style: GoogleFonts.schoolbell(
-                fontSize: 28,
-                color: Colors.black,
-              ),
-            ),
-            Text(
-              widget.viewModel.title,
-              style: GoogleFonts.pangolin(
-                fontSize: 24,
-                color: Colors.black,
-              ),
-            ),
-          ],
-        ),
-      ),
+      appBar: CustomAppBar(title: widget.viewModel.title),
       backgroundColor: Colors.white,
       body: Column(
         children: [

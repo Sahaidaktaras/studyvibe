@@ -2,7 +2,11 @@
 abstract final class AppRoutes {
   static const String login = '/login';
   static const String settings = '/settings';
+
+  ///home
   static const String home = '/';
+  static const String add_goal= '/add_goal';
+
 
   static const String calendar = '/calendar';
 

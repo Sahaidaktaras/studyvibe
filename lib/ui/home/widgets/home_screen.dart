@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-//import 'package:go_router/go_router.dart';
+import 'package:go_router/go_router.dart';
 //import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../view_models/home_view_model.dart';
 //import '../../../config/assets.dart';
 import '../../core/localization/applocalization.dart';
+import '../../custom_app_bar/widgets/custom_app_bar.dart';
+import '../../../routing/routes.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.viewModel});
@@ -17,39 +19,7 @@ class HomeScreen extends StatelessWidget {
     return Consumer<HomeViewModel>(
       builder: (context, viewModel, child) {
         return Scaffold(
-          appBar: AppBar(
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  alignment: Alignment.centerLeft,
-                  child: RichText(
-                    text: TextSpan(
-                      text: 'StudyVibe',
-                      style: GoogleFonts.schoolbell(
-                        fontSize: 27,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.centerRight,
-                  child: RichText(
-                    textAlign: TextAlign.right,
-                    overflow: TextOverflow.ellipsis,
-                    text: TextSpan(
-                      text: viewModel.title,
-                      style: GoogleFonts.pangolin(
-                        fontSize: 24,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          appBar: CustomAppBar(title: viewModel.title),
           ///part only for lab3
           // ТІЛО
           body: ListView.builder(
@@ -75,7 +45,7 @@ class HomeScreen extends StatelessWidget {
             backgroundColor: Colors.white,
             shape: const CircleBorder(),
             elevation: 3,
-            onPressed: () {},
+            onPressed: () => context.go(AppRoutes.add_goal),
             child: const Icon(Icons.add, color: Colors.blue, size: 30),
           ),
           /// end part only for lab3

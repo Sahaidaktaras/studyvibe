@@ -4,16 +4,28 @@ import 'package:provider/single_child_widget.dart';
 //repository
 import '../data/repositories/auth/auth_repository_dev.dart';
 import '../data/repositories/auth/auth_repository.dart';
+import '../data/repositories/goals/goals_repository.dart';
+import '../data/repositories/goals/goals_repository_dev.dart';
 
 import '../data/services/local/local_data_service.dart';
 
 import '../data/services/local/local_data_service.dart';
+
+//ui
 import '../ui/home/view_models/home_view_model.dart';
 import '../ui/calendar/view_models/calendar_view_model.dart';
+
 import '../ui/auth/login/view_models/login_view_model.dart';
 import '../ui/auth/login/widgets/login_screen.dart';
+
+import '../ui/add_goal/widgets/add_goal.screen.dart';
+import '../ui/add_goal/view_models/add_goal_view_model.dart';
+
+
+
 import '../ui/settings/view_models/settings_view_model.dart';
 import '../ui/materials/view_models/materials_view_model.dart';
+
 import '../ui/stud_space/view_models/stud_space_view_model.dart';
 import '../ui/profile/view_models/profile_view_model.dart';
 
@@ -28,6 +40,7 @@ List<SingleChildWidget> get providersLocal {
     ChangeNotifierProvider(create: (_) => StudSpaceViewModel()),
     ChangeNotifierProvider(create: (_) => MaterialsViewModel()),
     ChangeNotifierProvider(create: (_) => ProfileViewModel()),
+    ChangeNotifierProvider.value(value: GoalsRepositoryDev() as GoalsRepository),
 
   ];
 

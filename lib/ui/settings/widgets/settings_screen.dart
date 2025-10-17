@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../view_models/settings_view_model.dart';
 import '../../core/localization/applocalization.dart';
+import '../../custom_app_bar/widgets/custom_app_bar.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.viewModel});
@@ -34,39 +35,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Consumer<SettingsViewModel>(
       builder: (context, viewModel, child) {
         return Scaffold(
-          appBar: AppBar(
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  alignment: Alignment.centerLeft,
-                  child: RichText(
-                    text: TextSpan(
-                      text: 'StudyVibe',
-                      style: GoogleFonts.schoolbell(
-                        fontSize: 27,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.centerRight,
-                  child: RichText(
-                    textAlign: TextAlign.right,
-                    overflow: TextOverflow.ellipsis,
-                    text: TextSpan(
-                      text: viewModel.title,
-                      style: GoogleFonts.pangolin(
-                        fontSize: 24,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          appBar: CustomAppBar(title: viewModel.title),
           body: LayoutBuilder(
             builder: (context, constraints) {
               return SingleChildScrollView(

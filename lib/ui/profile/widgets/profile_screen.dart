@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../view_models/profile_view_model.dart';
+import '../../custom_app_bar/widgets/custom_app_bar.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key, required this.viewModel});
@@ -14,20 +15,7 @@ class ProfileScreen extends StatelessWidget {
         final isWide = MediaQuery.of(context).size.width > 800;
 
         return Scaffold(
-          appBar: AppBar(
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('StudyVibe',
-                    style: GoogleFonts.schoolbell(
-                        fontSize: 26, color: Colors.black)),
-                Text('MYPROFILE',
-                    style: GoogleFonts.pangolin(
-                        fontSize: 22, color: Colors.black)),
-              ],
-            ),
-            backgroundColor: Colors.deepOrangeAccent,
-          ),
+          appBar: CustomAppBar(title: viewModel.title),
           body: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Center(

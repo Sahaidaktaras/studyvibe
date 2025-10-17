@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../view_models/calendar_view_model.dart';
+import '../../custom_app_bar/widgets/custom_app_bar.dart';
 
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key, required this.viewModel});
@@ -21,39 +22,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         final theme = Theme.of(context);
 
         return Scaffold(
-          appBar: AppBar(
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  alignment: Alignment.centerLeft,
-                  child: RichText(
-                    text: TextSpan(
-                      text: 'StudyVibe',
-                      style: GoogleFonts.schoolbell(
-                        fontSize: 27,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.centerRight,
-                  child: RichText(
-                    textAlign: TextAlign.right,
-                    overflow: TextOverflow.ellipsis,
-                    text: TextSpan(
-                      text: viewModel.title,
-                      style: GoogleFonts.pangolin(
-                        fontSize: 24,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          appBar: CustomAppBar(title: viewModel.title),
           body: LayoutBuilder(
             builder: (context, constraints) {
               return SingleChildScrollView(

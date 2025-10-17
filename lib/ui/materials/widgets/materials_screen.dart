@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../view_models/materials_view_model.dart';
 import '../../../config/assets.dart';
+import '../../custom_app_bar/widgets/custom_app_bar.dart';
 
 class MaterialsScreen extends StatelessWidget {
   const MaterialsScreen({super.key, required this.viewModel});
@@ -16,39 +17,7 @@ class MaterialsScreen extends StatelessWidget {
     return Consumer<MaterialsViewModel>(
       builder: (context, viewModel, child) {
         return Scaffold(
-          appBar: AppBar(
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  alignment: Alignment.centerLeft,
-                  child: RichText(
-                    text: TextSpan(
-                      text: 'StudyVibe',
-                      style: GoogleFonts.schoolbell(
-                        fontSize: 27,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.centerRight,
-                  child: RichText(
-                    textAlign: TextAlign.right,
-                    overflow: TextOverflow.ellipsis,
-                    text: TextSpan(
-                      text: viewModel.title,
-                      style: GoogleFonts.pangolin(
-                        fontSize: 24,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          appBar: CustomAppBar(title: viewModel.title),
         );
       },
     );
