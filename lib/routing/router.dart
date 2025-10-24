@@ -7,6 +7,8 @@ import '../data/repositories/auth/auth_repository.dart';
 import '../ui/navigation/widgets/navigation_screen.dart';
 import '../ui/auth/login/view_models/login_view_model.dart';
 import '../ui/auth/login/widgets/login_screen.dart';
+import '../ui/auth/singup/widgets/singup_screen.dart';
+import '../ui/auth/singup/view_models/singup_view_model.dart';
 import '../ui/home/widgets/home_screen.dart';
 import '../ui/home/view_models/home_view_model.dart';
 import '../ui/calendar/widgets/calendar_screen.dart';
@@ -31,19 +33,31 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
         viewModel: LoginViewModel(authRepository: context.read()),
       ),
     ),
+    GoRoute(
+      path: AppRoutes.singup,
+      builder: (context, state) => SignupScreen(viewModel: context.read<SignupViewModel>()),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return NavigationScreen(navigationShell: navigationShell);
       },
       branches: [
         StatefulShellBranch(
-        routes: [
-          GoRoute(
-            path: AppRoutes.settings,
-            builder: (context, state) => SettingsScreen(viewModel: context.read<SettingsViewModel>()),
-          ),
-        ],
-      ),
+          routes: [
+            GoRoute(
+              path: AppRoutes.home,
+              builder: (context, state) => HomeScreen(viewModel: context.read<HomeViewModel>()),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.profile,
+              builder: (context, state) => ProfileScreen(viewModel: context.read<ProfileViewModel>()),
+            ),
+          ],
+        ),
         StatefulShellBranch(
           routes: [
             GoRoute(
@@ -60,14 +74,6 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
             ),
           ],
         ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: AppRoutes.home,
-              builder: (context, state) => HomeScreen(viewModel: context.read<HomeViewModel>()),
-            ),
-          ],
-        ),
 
         StatefulShellBranch(
           routes: [
@@ -81,23 +87,22 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: AppRoutes.profile,
-           builder: (context, state) => ProfileScreen(viewModel: context.read<ProfileViewModel>()),
-          ),
+              path: AppRoutes.settings,
+              builder: (context, state) => SettingsScreen(viewModel: context.read<SettingsViewModel>()),
+            ),
           ],
         ),
       ],
     ),
- ],
+  ],
 );
-
 Future<String?> _redirect(BuildContext context, GoRouterState state) async {
   final loggedIn = await context.read<AuthRepository>().isAuthenticated;
-  final loggingIn = state.matchedLocation == AppRoutes.login;
-  if (!loggedIn) {
+  final isAuthPath = state.matchedLocation == AppRoutes.login || state.matchedLocation == AppRoutes.singup;
+  if (!loggedIn && !isAuthPath) {
     return AppRoutes.login;
   }
-  if (loggingIn) {
+  if (loggedIn && isAuthPath) {
     return AppRoutes.home;
   }
   return null;

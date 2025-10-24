@@ -18,12 +18,12 @@ class AuthRepositoryDev extends AuthRepository {
     required String email,
     required String password,
   }) async {
-    return const Result.ok(null);
+    return Result.ok(null);
   }
 
   /// Logout is always successful in dev scenarios
   @override
   Future<Result<void>> logout() async {
-    return const Result.ok(null);
+    return Result.ok(null);
   }
 }

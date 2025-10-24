@@ -4,7 +4,7 @@ import '../../../../data/repositories/auth/auth_repository.dart';
 import '../../../../utils/command.dart';
 import '../../../../utils/result.dart';
 
-class LoginViewModel {
+class LoginViewModel with ChangeNotifier{
   LoginViewModel({required AuthRepository authRepository})
       : _authRepository = authRepository {
     login = Command1<void, (String email, String password)>(_login);

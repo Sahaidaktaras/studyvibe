@@ -26,11 +26,13 @@ class AppTheme {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.deepOrangeAccent,
         textStyle: GoogleFonts.pangolin(fontSize: 16),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
+
       selectedItemColor: Colors.blue,
       unselectedItemColor: Colors.black,
       selectedLabelStyle: GoogleFonts.pangolin(fontSize: 12),
@@ -39,6 +41,7 @@ class AppTheme {
   );
 
   static ThemeData darkTheme = ThemeData(
+
     brightness: Brightness.dark,
     primarySwatch: Colors.deepOrange,
     scaffoldBackgroundColor: Colors.grey[900],
@@ -59,8 +62,10 @@ class AppTheme {
       bodyColor: Colors.white,
       displayColor: Colors.white,
     ),
+
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.deepOrangeAccent,
         textStyle: GoogleFonts.pangolin(fontSize: 16),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       ),

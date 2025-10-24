@@ -1,6 +1,9 @@
 
 abstract final class AppRoutes {
+  ///auth
   static const String login = '/login';
+  static const String singup = '/singup';
+
   static const String settings = '/settings';
 
   ///home

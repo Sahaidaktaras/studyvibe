@@ -7,9 +7,8 @@ import 'main.dart';
 
 /// Uses local data.
 
-void main() {
+void main(){
   Logger.root.level = Level.ALL;
-
   runApp(MultiProvider(providers: providersLocal, child: const MainApp()));
 }
 

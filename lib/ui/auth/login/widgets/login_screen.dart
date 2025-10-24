@@ -40,7 +40,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return Scaffold(
       appBar: CustomAppBar(title: widget.viewModel.title),
-      backgroundColor: Colors.white,
       body: Column(
         children: [
 
@@ -84,7 +83,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       height: 40,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.orangeAccent.shade700,
+                          //backgroundColor: Colors.orangeAccent.shade700,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(20),
                           ),
@@ -98,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: const Text(
                           "GO",
                           style: TextStyle(
-                            color: Colors.white,
+                            color: Colors.black,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -109,8 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     // "Don't have account" link
                     GestureDetector(
-                      onTap: () {
-                       // context.go(AppRoutes.signup);
+                      onTap: () {context.go(AppRoutes.singup);
                       },
                       child: const Text(
                         "I don't have an account.",
@@ -148,7 +146,6 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         filled: true,
-        fillColor: Colors.white,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
         ),
