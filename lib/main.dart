@@ -38,3 +38,12 @@ class MainApp extends StatelessWidget {
     );
   }
 }
+
+// @override
+// Widget build(BuildContext context) {
+//   return MaterialApp(
+//     title: 'Crashlytics Demo',
+//     home: staging.CrashTestPage(),
+//   );
+// }
+// }

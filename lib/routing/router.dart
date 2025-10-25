@@ -96,6 +96,7 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
     ),
   ],
 );
+
 Future<String?> _redirect(BuildContext context, GoRouterState state) async {
   final loggedIn = await context.read<AuthRepository>().isAuthenticated;
   final isAuthPath = state.matchedLocation == AppRoutes.login || state.matchedLocation == AppRoutes.singup;

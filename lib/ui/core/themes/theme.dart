@@ -12,7 +12,7 @@ class AppTheme {
 
     appBarTheme: AppBarTheme(
       elevation: 0,
-      backgroundColor: Colors.deepOrangeAccent,
+      backgroundColor: Colors.deepOrange,
       foregroundColor: Colors.black,
       titleTextStyle: GoogleFonts.pangolin(
         fontSize: 24,
@@ -26,7 +26,7 @@ class AppTheme {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.deepOrangeAccent,
+        backgroundColor: Colors.deepOrange,
         textStyle: GoogleFonts.pangolin(fontSize: 16),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       ),
@@ -50,7 +50,7 @@ class AppTheme {
     cardColor: Colors.grey[800]!,
     appBarTheme: AppBarTheme(
       elevation: 0,
-      backgroundColor: Colors.deepOrangeAccent,
+      backgroundColor: Colors.deepOrange,
       foregroundColor: Colors.white,
       titleTextStyle: GoogleFonts.pangolin(
         fontSize: 24,
@@ -65,7 +65,7 @@ class AppTheme {
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.deepOrangeAccent,
+        backgroundColor: Colors.deepOrange,
         textStyle: GoogleFonts.pangolin(fontSize: 16),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       ),

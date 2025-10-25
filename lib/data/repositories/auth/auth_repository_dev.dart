@@ -12,7 +12,7 @@ class AuthRepositoryDev extends AuthRepository {
   @override
   Future<bool> get isAuthenticated => Future.value(true);
 
-  /// Login is always successful in dev scenarios
+
   @override
   Future<Result<void>> login({
     required String email,
@@ -21,9 +21,13 @@ class AuthRepositoryDev extends AuthRepository {
     return Result.ok(null);
   }
 
-  /// Logout is always successful in dev scenarios
   @override
   Future<Result<void>> logout() async {
+    return Result.ok(null);
+  }
+
+  @override
+  Future<Result<void>> signup({required String email, required String password}) async {
     return Result.ok(null);
   }
 }

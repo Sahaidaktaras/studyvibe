@@ -1,4 +1,4 @@
-//import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -75,16 +75,16 @@ class _Card extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             alignment: Alignment.center,
-            // children: [
-            //   CachedNetworkImage(
-            //     imageUrl: imageUrl,
-            //     fit: BoxFit.cover,
-            //     color: showTitle ? Colors.black.withValues(alpha: 0.5) : null,
-            //     colorBlendMode: showTitle ? BlendMode.darken : null,
-            //     errorListener: imageErrorListener,
-            //   ),
-            //   if (showTitle) Center(child: SvgPicture.asset('assets/logo.svg')),
-            // ],
+            children: [
+              CachedNetworkImage(
+                imageUrl: imageUrl,
+                fit: BoxFit.cover,
+                color: showTitle ? Colors.black.withValues(alpha: 0.5) : null,
+                colorBlendMode: showTitle ? BlendMode.darken : null,
+                errorListener: imageErrorListener,
+              ),
+              if (showTitle) Center(child: SvgPicture.asset('assets/logo.svg')),
+            ],
           ),
         ),
       ),

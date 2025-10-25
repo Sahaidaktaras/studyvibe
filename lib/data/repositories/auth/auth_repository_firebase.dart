@@ -23,7 +23,7 @@ class AuthRepositoryFirebase extends AuthRepository {
       case Ok<String?>():
         _authToken = result.value;
         _isAuthenticated = result.value != null;
-      case Error<String?>():
+      case Err<String?>():
         _log.severe(
           'Failed to fetch Token from SharedPreferences',
           result.error,
@@ -44,33 +44,39 @@ class AuthRepositoryFirebase extends AuthRepository {
     required String password,
   }) async {
     try {
-      final userCredential = await _firebaseAuth.signInWithEmailAndPassword(
+      await _firebaseAuth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
 
-      final idToken = await userCredential.user?.getIdToken();
-      if (idToken != null) {
-        _authToken = idToken;
-        _isAuthenticated = true;
-        await _sharedPreferencesService.saveToken(idToken);
-        _log.info('User logged in with Firebase');
-        return  Result.ok(null);
-      } else {
-        return Result.error2('Failed to get ID token');
-      }
+      return Result.ok(null);
     } on FirebaseAuthException catch (e) {
-      _log.warning('Firebase login error: ${e.message}');
-      return Result.error2(e.message ?? 'Unknown Firebase error');
-    } finally {
-      notifyListeners();
+      String message;
+
+      switch (e.code) {
+        case 'user-not-found':
+          message = 'There is no user with this email address.';
+          break;
+        case 'wrong-password':
+          message = 'Incorrect password. Please try again.';
+          break;
+        case 'invalid-email':
+          message = 'Invalid email format.';
+          break;
+        case 'user-disabled':
+          message = 'This account has been deactivated.';
+          break;
+        default:
+          message = 'Login error. Please try again later.';
+      }
+
+      return Result.error2(message);
+    } catch (e) {
+      return Result.error2('Unknown error: $e');
     }
   }
-
-  Future<Result<void>> signup({
-    required String email,
-    required String password,
-  }) async {
+  @override
+  Future<Result<void>> signup({required String email, required String password}) async{
     try {
       await _firebaseAuth.createUserWithEmailAndPassword(
         email: email,
@@ -89,8 +95,8 @@ class AuthRepositoryFirebase extends AuthRepository {
     } finally {
       notifyListeners();
     }
-  }
 
+  }
   @override
   Future<Result<void>> logout() async {
     try {
@@ -107,4 +113,7 @@ class AuthRepositoryFirebase extends AuthRepository {
       notifyListeners();
     }
   }
+
+
+
 }

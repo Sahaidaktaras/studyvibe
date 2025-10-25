@@ -25,6 +25,11 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     super.initState();
     widget.viewModel.login.addListener(_onResult);
+    widget.viewModel.addListener(() {
+      if (widget.viewModel.lastErrorMessage.isNotEmpty) {
+        _showErrorSnackBar(widget.viewModel.lastErrorMessage);
+      }
+    });
   }
 
   @override
@@ -89,10 +94,20 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                         onPressed: () {
+                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+
+                          final email = _email.text.trim();
+                          final password = _password.text.trim();
+                          if(email.isEmpty || password.isEmpty){
+                            _showErrorSnackBar('Please, enter the valid data');
+                            return;
+                          }
+
                           widget.viewModel.login.execute((
                           _email.text,
                           _password.text,
                           ));
+
                         },
                         child: const Text(
                           "GO",
@@ -106,7 +121,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     const SizedBox(height: 8),
 
-                    // "Don't have account" link
                     GestureDetector(
                       onTap: () {context.go(AppRoutes.singup);
                       },
@@ -128,6 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ],
       ),
     );
+
   }
 
   Widget _buildRoundedTextField({
@@ -177,6 +192,15 @@ class _LoginScreenState extends State<LoginScreen> {
             _password.text,
             )),
           ),
+        ),
+      );
+    }
+  }
+  void _showErrorSnackBar(String message) {
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
         ),
       );
     }

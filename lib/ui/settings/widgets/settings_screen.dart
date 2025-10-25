@@ -84,6 +84,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 20),
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            viewModel.logout(context);
+                          },
+                          child: Text(
+                            'LOG OUT',
+                            style: GoogleFonts.pangolin(
+                              fontSize: 20,
+                            ),
+                          ),
+                        ),
+                      ],
+
+                    )
                   ],
                 ),
               );
