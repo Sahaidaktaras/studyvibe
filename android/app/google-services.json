@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "503530498389",
+    "project_id": "studyvibe-76e9e",
+    "storage_bucket": "studyvibe-76e9e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:503530498389:android:67f52a0024fbdd9792a7dc",
+        "android_client_info": {
+          "package_name": "com.example.study_vibe"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "503530498389-0enolmqmtrc0nr45q5mstqjr69e8l9t5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPDWvYHCZsGLn1BxLSJQCZDPJGy4A9pqc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "503530498389-0enolmqmtrc0nr45q5mstqjr69e8l9t5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
