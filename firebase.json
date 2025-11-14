@@ -1,1 +1,36 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"studyvibe-76e9e","appId":"1:503530498389:android:67f52a0024fbdd9792a7dc","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"studyvibe-76e9e","configurations":{"android":"1:503530498389:android:67f52a0024fbdd9792a7dc","web":"1:503530498389:web:417e5a6abc23772d92a7dc"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "studyvibe-76e9e",
+          "appId": "1:503530498389:android:67f52a0024fbdd9792a7dc",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "studyvibe-76e9e",
+          "configurations": {
+            "android": "1:503530498389:android:67f52a0024fbdd9792a7dc",
+            "web": "1:503530498389:web:417e5a6abc23772d92a7dc"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

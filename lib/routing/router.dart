@@ -22,18 +22,12 @@ import '../ui/profile/view_models/profile_view_model.dart';
 import 'routes.dart';
 
 GoRouter router(AuthRepository authRepository) => GoRouter(
-  initialLocation: AppRoutes.login,
+  initialLocation: AppRoutes.home,
   debugLogDiagnostics: true,
   redirect: _redirect,
   refreshListenable: authRepository,
   routes: [
-    // router.dart
-    // GoRoute(
-    //   path: AppRoutes.login,
-    //   builder: (context, state) => LoginScreen(
-    //     viewModel: context.read<LoginViewModel>(),
-    //   ),
-    // ),
+
     GoRoute(
       path: AppRoutes.login,
       builder: (context, state) => LoginScreen(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:studyvibe/ui/core/themes/switcher_theme.dart';
-
+import 'package:go_router/go_router.dart';
 
 import 'main_staging.dart' as staging;
 import 'main_development.dart' as development;
@@ -19,9 +19,14 @@ void main() {
   //development.main();
 }
 
-class MainApp extends StatelessWidget {
+class MainApp extends StatefulWidget {
   const MainApp({super.key});
 
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+class _MainAppState extends State<MainApp>{
+  late final GoRouter _router = router(context.read());
   @override
   Widget build(BuildContext context) {
 
@@ -37,7 +42,7 @@ class MainApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: context.watch<ThemeNotifier>().themeMode,
-      routerConfig: router(context.read()),
+      routerConfig: _router,
     );
   }
 }
