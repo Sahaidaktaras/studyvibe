@@ -7,8 +7,8 @@ import '../data/repositories/auth/auth_repository.dart';
 import '../ui/navigation/widgets/navigation_screen.dart';
 import '../ui/auth/login/view_models/login_view_model.dart';
 import '../ui/auth/login/widgets/login_screen.dart';
-import '../ui/auth/singup/widgets/singup_screen.dart';
-import '../ui/auth/singup/view_models/singup_view_model.dart';
+import '../ui/auth/signup/widgets/signup_screen.dart';
+import '../ui/auth/signup/view_models/signup_view_model.dart';
 import '../ui/home/widgets/home_screen.dart';
 import '../ui/home/view_models/home_view_model.dart';
 import '../ui/calendar/widgets/calendar_screen.dart';
@@ -27,6 +27,13 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
   redirect: _redirect,
   refreshListenable: authRepository,
   routes: [
+    // router.dart
+    // GoRoute(
+    //   path: AppRoutes.login,
+    //   builder: (context, state) => LoginScreen(
+    //     viewModel: context.read<LoginViewModel>(),
+    //   ),
+    // ),
     GoRoute(
       path: AppRoutes.login,
       builder: (context, state) => LoginScreen(
@@ -98,8 +105,10 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
 );
 
 Future<String?> _redirect(BuildContext context, GoRouterState state) async {
+
   final loggedIn = await context.read<AuthRepository>().isAuthenticated;
   final isAuthPath = state.matchedLocation == AppRoutes.login || state.matchedLocation == AppRoutes.singup;
+
   if (!loggedIn && !isAuthPath) {
     return AppRoutes.login;
   }

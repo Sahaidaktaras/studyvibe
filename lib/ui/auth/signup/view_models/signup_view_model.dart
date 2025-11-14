@@ -12,7 +12,9 @@ class SignupViewModel with ChangeNotifier {
 
   final AuthRepository _authRepository;
   String get title => 'REGISTRATION';
+  String get lastErrorMessage => _lastErrorMessage;
   final _log = Logger('SignupViewModel');
+  String _lastErrorMessage = '';
   late Command1<void, (String, String)> signup;
 
   Future<Result<void>> _signup((String, String) credentials) async {
@@ -22,7 +24,11 @@ class SignupViewModel with ChangeNotifier {
       password: password,
     );
     if (result is Err<void>) {
-      _log.warning('Signup failed! ${result.error}');
+      _lastErrorMessage = result.error.toString();
+      _log.warning('$lastErrorMessage');
+      notifyListeners();
+    } else {
+      _lastErrorMessage = '';
     }
     return result;
   }

@@ -22,6 +22,9 @@ mixin _$User {
   /// The user's picture URL.
   String get picture => throw _privateConstructorUsedError;
 
+  String get about => throw _privateConstructorUsedError;
+
+
   /// Serializes this User to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -92,7 +95,7 @@ class __$$UserImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? name = null, Object? picture = null}) {
+  $Res call({Object? name = null, Object? picture = null, Object? about = null}) {
     return _then(
       _$UserImpl(
         name: null == name
@@ -103,6 +106,10 @@ class __$$UserImplCopyWithImpl<$Res>
             ? _value.picture
             : picture // ignore: cast_nullable_to_non_nullable
         as String,
+        about: null == about
+            ? _value.about
+            : about // ignore: cast_nullable_to_non_nullable
+        as String,
       ),
     );
   }
@@ -111,7 +118,7 @@ class __$$UserImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$UserImpl implements _User {
-  const _$UserImpl({required this.name, required this.picture});
+  const _$UserImpl({required this.name, required this.picture, required this.about});
 
   factory _$UserImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserImplFromJson(json);
@@ -123,6 +130,9 @@ class _$UserImpl implements _User {
   /// The user's picture URL.
   @override
   final String picture;
+
+  @override
+  final String about;
 
   @override
   String toString() {
@@ -159,6 +169,7 @@ class _$UserImpl implements _User {
 abstract class _User implements User {
   const factory _User({
     required final String name,
+    required final String about,
     required final String picture,
   }) = _$UserImpl;
 

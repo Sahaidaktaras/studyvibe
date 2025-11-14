@@ -2,12 +2,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../utils/result.dart';
 import 'package:logging/logging.dart';
 
-/// Сервіс для роботи з локальним сховищем (SharedPreferences)
 class SharedPreferencesService {
   static const _tokenKey = 'auth_token';
   final _log = Logger('SharedPreferencesService');
 
-  /// Зберегти токен автентифікації
+
   Future<Result<void>> saveToken(String? token) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -26,8 +25,6 @@ class SharedPreferencesService {
       return Result.error2('Failed to save token: $e');
     }
   }
-
-  /// Отримати токен (повертає Ok(null), якщо токену немає)
   Future<Result<String?>> fetchToken() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -41,8 +38,6 @@ class SharedPreferencesService {
       return Result.error2('Failed to fetch token: $e');
     }
   }
-
-  /// Очистити всі дані з SharedPreferences (використовується при логауті)
   Future<Result<void>> clear() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -54,4 +49,5 @@ class SharedPreferencesService {
       return Result.error2('Failed to clear SharedPreferences: $e');
     }
   }
+
 }

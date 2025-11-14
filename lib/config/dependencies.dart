@@ -15,13 +15,14 @@ import '../data/services/local/local_data_service.dart';
 // view models
 import '../ui/home/view_models/home_view_model.dart';
 import '../ui/calendar/view_models/calendar_view_model.dart';
-import '../ui/auth/singup/view_models/singup_view_model.dart';
+import '../ui/auth/signup/view_models/signup_view_model.dart';
 import '../ui/auth/login/view_models/login_view_model.dart';
 import '../ui/add_goal/view_models/add_goal_view_model.dart';
 import '../ui/settings/view_models/settings_view_model.dart';
 import '../ui/materials/view_models/materials_view_model.dart';
 import '../ui/stud_space/view_models/stud_space_view_model.dart';
 import '../ui/profile/view_models/profile_view_model.dart';
+import '../ui/core/themes/switcher_theme.dart';
 
 List<SingleChildWidget> get providersLocal {
   return [
@@ -42,6 +43,7 @@ List<SingleChildWidget> get providersLocal {
     ChangeNotifierProvider<GoalsRepository>(
       create: (_) => GoalsRepositoryDev(),
     ),
+    ChangeNotifierProvider(create: (_) => ThemeNotifier()),
   ];
 }
 
@@ -91,5 +93,6 @@ List<SingleChildWidget> get providersOnline {
     ChangeNotifierProvider<GoalsRepository>(
       create: (_) => GoalsRepositoryDev(),
     ),
+    ChangeNotifierProvider(create: (_) => ThemeNotifier()),
   ];
 }

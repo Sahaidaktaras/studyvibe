@@ -12,5 +12,6 @@ class LocalDataService {
       name: 'Sofie',
       // For demo purposes we use a local asset
       picture: 'assets/user.jpg',
+      about: 'dont give up',
     );
   }

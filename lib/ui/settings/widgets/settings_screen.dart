@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../view_models/settings_view_model.dart';
 import '../../core/localization/applocalization.dart';
 import '../../custom_app_bar/widgets/custom_app_bar.dart';
+import '../../core/themes/switcher_theme.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.viewModel});
@@ -15,18 +16,17 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  String currentLanguage = 'ENG';
-  String currentTheme = 'DARK';
 
   void _toggleLanguage() {
     setState(() {
-      currentLanguage = currentLanguage == 'ENG' ? 'UK' : 'ENG';
+      widget.viewModel.currentLanguage = widget.viewModel.currentLanguage == 'ENG' ? 'UK' : 'ENG';
     });
   }
 
   void _toggleTheme() {
     setState(() {
-      currentTheme = currentTheme == 'DARK' ? 'LIGHT' : 'DARK';
+      widget.viewModel.currentTheme = widget.viewModel.currentTheme == 'DARK' ? 'LIGHT' : 'DARK';
+      context.read<ThemeNotifier>().changeThemeMod(widget.viewModel.currentTheme);
     });
   }
 
@@ -55,7 +55,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         GestureDetector(
                           onTap: _toggleLanguage,
                           child: Text(
-                            currentLanguage,
+                            viewModel.currentLanguage,
                             style: GoogleFonts.pangolin(
                               fontSize: 20,
                             ),
@@ -76,7 +76,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         GestureDetector(
                           onTap: _toggleTheme,
                           child: Text(
-                            currentTheme,
+                            viewModel.currentTheme,
                             style: GoogleFonts.pangolin(
                               fontSize: 20,
                             ),

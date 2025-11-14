@@ -11,6 +11,10 @@ class SettingsViewModel with ChangeNotifier {
   }
   final AuthRepository _authRepository;
   String get title => 'SETTINGS';
+
+  String currentLanguage = 'ENG';
+  String currentTheme = 'DARK';
+
   void logout(BuildContext context) async{
     final result = await _authRepository.logout();
     if(result.isOk){

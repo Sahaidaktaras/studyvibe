@@ -16,7 +16,6 @@ class AuthRepositoryFirebase extends AuthRepository {
   bool? _isAuthenticated;
   String? _authToken;
 
-  /// Fetch token from shared preferences
   Future<void> _fetch() async {
     final result = await _sharedPreferencesService.fetchToken();
     switch (result) {
@@ -25,7 +24,7 @@ class AuthRepositoryFirebase extends AuthRepository {
         _isAuthenticated = result.value != null;
       case Err<String?>():
         _log.severe(
-          'Failed to fetch Token from SharedPreferences',
+          'Failed to fetch Token',
           result.error,
         );
     }
@@ -44,59 +43,99 @@ class AuthRepositoryFirebase extends AuthRepository {
     required String password,
   }) async {
     try {
-      await _firebaseAuth.signInWithEmailAndPassword(
+      final credential = await _firebaseAuth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
+
+      final user = credential.user;
+      if (user == null) {
+        return Result.error2('Не вдалося знайти користувача');
+      }
+
+      if (!user.emailVerified) {
+        await _firebaseAuth.signOut();
+        return Result.error2(
+          'Будь ласка, підтвердіть електронну пошту перед входом.',
+        );
+      }
+
+      final idToken = await user.getIdToken();
+      await _sharedPreferencesService.saveToken(idToken);
+
+      _isAuthenticated = true;
+      _authToken = idToken;
+
+      _log.info('User logged in successfully');
 
       return Result.ok(null);
     } on FirebaseAuthException catch (e) {
       String message;
-
       switch (e.code) {
         case 'user-not-found':
-          message = 'There is no user with this email address.';
+          message = 'Користувача не знайдено.';
           break;
         case 'wrong-password':
-          message = 'Incorrect password. Please try again.';
-          break;
-        case 'invalid-email':
-          message = 'Invalid email format.';
-          break;
-        case 'user-disabled':
-          message = 'This account has been deactivated.';
+          message = 'Невірний пароль.';
           break;
         default:
-          message = 'Login error. Please try again later.';
+          message = 'Помилка входу: ${e.message ?? 'Невідома помилка'}';
       }
-
       return Result.error2(message);
     } catch (e) {
-      return Result.error2('Unknown error: $e');
+      return Result.error2('Невідома помилка: $e');
     }
   }
+
+
   @override
-  Future<Result<void>> signup({required String email, required String password}) async{
+  Future<Result<void>> signup({
+    required String email,
+    required String password,
+  }) async {
     try {
-      await _firebaseAuth.createUserWithEmailAndPassword(
+      final credential = await _firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
-      _isAuthenticated = true;
-      final idToken = await _firebaseAuth.currentUser?.getIdToken();
-      if (idToken != null) {
-        await _sharedPreferencesService.saveToken(idToken);
-      }
-      _log.info('User registered successfully');
-      return Result.ok(null);
-    } on FirebaseAuthException catch (e) {
-      _log.warning('Firebase signup error: ${e.message}');
-      return Result.error2(e.message ?? 'Unknown Firebase error');
-    } finally {
-      notifyListeners();
-    }
 
+      final user = credential.user;
+      if (user == null) {
+        return Result.error2('Не вдалося створити користувача');
+      }
+
+      await user.sendEmailVerification();
+
+      _isAuthenticated = false;
+      _authToken = null;
+
+      _log.info('Verification email sent to $email');
+
+      return Result.error2('Verification-message send to your email ');
+
+    } on FirebaseAuthException catch (e) {
+      String message;
+      switch (e.code) {
+        case 'email-already-in-use':
+          message = 'Ця електронна пошта вже використовується.';
+          break;
+        case 'invalid-email':
+          message = 'Некоректний формат електронної пошти.';
+          break;
+        case 'weak-password':
+          message = 'Пароль занадто слабкий.';
+          break;
+        default:
+          message = 'Помилка реєстрації: ${e.message ?? 'Невідома помилка'}';
+      }
+      return Result.error2(message);
+    } catch (e) {
+      _log.severe('Signup error: $e');
+      return Result.error2('Невідома помилка: $e');
+    }
   }
+
+
   @override
   Future<Result<void>> logout() async {
     try {
@@ -113,7 +152,5 @@ class AuthRepositoryFirebase extends AuthRepository {
       notifyListeners();
     }
   }
-
-
 
 }
