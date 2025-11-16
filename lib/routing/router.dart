@@ -89,7 +89,7 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.settings,
-              builder: (context, state) => SettingsScreen(viewModel: context.read<SettingsViewModel>()),
+              builder: (context, state) => SettingsScreen(),
             ),
           ],
         ),

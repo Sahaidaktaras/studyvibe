@@ -6,34 +6,15 @@ import '../../core/localization/applocalization.dart';
 import '../../custom_app_bar/widgets/custom_app_bar.dart';
 import '../../core/themes/switcher_theme.dart';
 
-class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.viewModel});
 
-  final SettingsViewModel viewModel;
-
-  @override
-  _SettingsScreenState createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends State<SettingsScreen> {
-
-  void _toggleLanguage() {
-    setState(() {
-      widget.viewModel.currentLanguage = widget.viewModel.currentLanguage == 'ENG' ? 'UK' : 'ENG';
-    });
-  }
-
-  void _toggleTheme() {
-    setState(() {
-      widget.viewModel.currentTheme = widget.viewModel.currentTheme == 'DARK' ? 'LIGHT' : 'DARK';
-      context.read<ThemeNotifier>().changeThemeMod(widget.viewModel.currentTheme);
-    });
-  }
-
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    return Consumer<SettingsViewModel>(
-      builder: (context, viewModel, child) {
+    final themeNotifier = context.watch<ThemeNotifier>();
+    final viewModel = context.watch<SettingsViewModel>();
+
+
         return Scaffold(
           appBar: CustomAppBar(title: viewModel.title),
           body: LayoutBuilder(
@@ -47,18 +28,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       children: [
                         Text(
                           'LANGUAGE:',
-                          style: GoogleFonts.pangolin(
-                            fontSize: 20,
-                          ),
+                          style: GoogleFonts.pangolin(fontSize: 20),
                         ),
                         const SizedBox(width: 20),
                         GestureDetector(
-                          onTap: _toggleLanguage,
+                          onTap: () {
+                            final newLang = viewModel.currentLanguage == 'ENG' ? 'UK' : 'ENG';
+                           ///setLanguage viewModel.setLanguage(newLang);
+                          },
                           child: Text(
                             viewModel.currentLanguage,
-                            style: GoogleFonts.pangolin(
-                              fontSize: 20,
-                            ),
+                            style: GoogleFonts.pangolin(fontSize: 20),
                           ),
                         ),
                       ],
@@ -68,18 +48,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       children: [
                         Text(
                           'THEME:',
-                          style: GoogleFonts.pangolin(
-                            fontSize: 20,
-                          ),
+                          style: GoogleFonts.pangolin(fontSize: 20),
                         ),
                         const SizedBox(width: 45),
                         GestureDetector(
-                          onTap: _toggleTheme,
+                          onTap: () {
+                            final newTheme = themeNotifier.currentTheme == 'DARK' ? 'LIGHT' : 'DARK';
+                            themeNotifier.setCurrentTheme(newTheme);
+                          },
                           child: Text(
-                            viewModel.currentTheme,
-                            style: GoogleFonts.pangolin(
-                              fontSize: 20,
-                            ),
+                           themeNotifier.currentTheme,
+                            style: GoogleFonts.pangolin(fontSize: 20),
                           ),
                         ),
                       ],
@@ -93,13 +72,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           },
                           child: Text(
                             'LOG OUT',
-                            style: GoogleFonts.pangolin(
-                              fontSize: 20,
-                            ),
+                            style: GoogleFonts.pangolin(fontSize: 20),
                           ),
                         ),
                       ],
-
                     )
                   ],
                 ),
@@ -107,7 +83,5 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
           ),
         );
-      },
-    );
-  }
+      }
 }

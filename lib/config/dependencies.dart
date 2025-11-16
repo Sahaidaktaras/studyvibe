@@ -40,10 +40,10 @@ List<SingleChildWidget> get providersLocal {
     ChangeNotifierProvider(create: (_) => StudSpaceViewModel()),
     ChangeNotifierProvider(create: (_) => MaterialsViewModel()),
     ChangeNotifierProvider(create: (_) => ProfileViewModel()),
+    ChangeNotifierProvider(create: (_) => ThemeNotifier()),
     ChangeNotifierProvider<GoalsRepository>(
       create: (_) => GoalsRepositoryDev(),
     ),
-    ChangeNotifierProvider(create: (_) => ThemeNotifier()),
   ];
 }
 
@@ -79,20 +79,24 @@ List<SingleChildWidget> get providersOnline {
     ChangeNotifierProvider(create: (_) => HomeViewModel()),
     ChangeNotifierProvider(create: (_) => CalendarViewModel()),
 
-    ChangeNotifierProxyProvider<AuthRepository, SettingsViewModel>(
-      create: (_) => SettingsViewModel(
-        authRepository: AuthRepositoryFirebase(
-          sharedPreferencesService: SharedPreferencesService(),
-        ),
-      ),
-      update: (_, authRepo, __) => SettingsViewModel(authRepository: authRepo),
-    ),
     ChangeNotifierProvider(create: (_) => StudSpaceViewModel()),
     ChangeNotifierProvider(create: (_) => MaterialsViewModel()),
     ChangeNotifierProvider(create: (_) => ProfileViewModel()),
     ChangeNotifierProvider<GoalsRepository>(
       create: (_) => GoalsRepositoryDev(),
     ),
-    ChangeNotifierProvider(create: (_) => ThemeNotifier()),
+    ChangeNotifierProxyProvider<SharedPreferencesService, ThemeNotifier>(
+      create: (context) => ThemeNotifier(
+        sharedPreferencesService: context.read<SharedPreferencesService>(),
+      ),
+      update: (_, prefs, __) => ThemeNotifier(sharedPreferencesService: prefs),
+    ),
+
+    ChangeNotifierProxyProvider<AuthRepository, SettingsViewModel>(
+      create: (context) => SettingsViewModel(
+        authRepository: context.read<AuthRepository>(),
+      ),
+      update: (_, authRepo, __) => SettingsViewModel(authRepository: authRepo),
+    ),
   ];
 }

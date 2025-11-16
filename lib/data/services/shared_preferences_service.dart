@@ -3,7 +3,8 @@ import '../../utils/result.dart';
 import 'package:logging/logging.dart';
 
 class SharedPreferencesService {
-  static const _tokenKey = 'auth_token';
+  static const _tokenKey = 'auth_token_key';
+  static const _themeKey = 'theme_key';
   final _log = Logger('SharedPreferencesService');
 
 
@@ -38,16 +39,35 @@ class SharedPreferencesService {
       return Result.error2('Failed to fetch token: $e');
     }
   }
-  Future<Result<void>> clear() async {
+  Future<Result<void>> saveThemeApp(String? theme) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.clear();
-      _log.info('Cleared all data from SharedPreferences');
-      return const Ok(null);
+      if (theme != null) {
+        await prefs.setString(_themeKey, theme);
+        _log.info('Saving AppTheme from SharedPreferences');
+      }
+      else {
+        _log.info('Failed to saving AppTheme from SharedPreferences');
+      }
+      return Result.ok("theme saved successfully");
     } catch (e, stack) {
-      _log.severe('Failed to clear SharedPreferences', e, stack);
-      return Result.error2('Failed to clear SharedPreferences: $e');
+      _log.severe('Failed to saving AppTheme from SharedPreferences', e, stack);
+      return Result.error2('Failed to saving App theme $e');
     }
   }
 
-}
+  Future<Result<String?>> fetchThemeApp() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final theme = prefs.getString(_themeKey);
+
+      _log.info(theme != null
+          ? 'Fetched appTheme from SharedPreferences'
+          : 'No appTheme found in SharedPreferences');
+      return Ok(theme);
+
+    } catch (e, stack) {
+      _log.severe('Failed to fetch appTheme', e, stack);
+      return Result.error2("Failed to fetch appTheme $e");
+    }
+  }}
