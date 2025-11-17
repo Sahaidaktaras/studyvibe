@@ -8,12 +8,11 @@ import '../../../config/assets.dart';
 import '../../custom_app_bar/widgets/custom_app_bar.dart';
 
 class MaterialsScreen extends StatelessWidget {
-  const MaterialsScreen({super.key, required this.viewModel});
-
-  final MaterialsViewModel viewModel;
+  const MaterialsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<MaterialsViewModel>();
     return Consumer<MaterialsViewModel>(
       builder: (context, viewModel, child) {
         return Scaffold(

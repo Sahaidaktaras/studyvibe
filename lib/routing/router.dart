@@ -10,6 +10,7 @@ import '../ui/auth/login/widgets/login_screen.dart';
 import '../ui/auth/signup/widgets/signup_screen.dart';
 import '../ui/auth/signup/view_models/signup_view_model.dart';
 import '../ui/home/widgets/home_screen.dart';
+import '../ui/home/widgets/goal_details_screen.dart';
 import '../ui/home/view_models/home_view_model.dart';
 import '../ui/calendar/widgets/calendar_screen.dart';
 import '../ui/calendar/view_models/calendar_view_model.dart';
@@ -47,15 +48,26 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.home,
-              builder: (context, state) => HomeScreen(viewModel: context.read<HomeViewModel>()),
+              builder: (context, state) => HomeScreen(),
+              routes: [
+                GoRoute(
+                  path: 'goal/:goalId',
+                  name: AppRoutes.goal_details,
+                  builder: (context, state) {
+                    final goalId = state.pathParameters['goalId']!;
+                    return GoalDetailsScreen(goalId: goalId);
+                  },
+                ),
+              ],
             ),
           ],
         ),
+
         StatefulShellBranch(
           routes: [
             GoRoute(
               path: AppRoutes.profile,
-              builder: (context, state) => ProfileScreen(viewModel: context.read<ProfileViewModel>()),
+              builder: (context, state) => ProfileScreen(),
             ),
           ],
         ),
@@ -63,7 +75,7 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.calendar,
-              builder: (context, state) => CalendarScreen(viewModel: context.read<CalendarViewModel>()),
+              builder: (context, state) => CalendarScreen(),
             ),
           ],
         ),
@@ -71,7 +83,7 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.studSpace,
-              builder: (context, state) => StudSpaceScreen(viewModel: context.read<StudSpaceViewModel>()),
+              builder: (context, state) => StudSpaceScreen(),
             ),
           ],
         ),
@@ -80,7 +92,7 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.materials,
-              builder: (context, state) => MaterialsScreen(viewModel: context.read<MaterialsViewModel>()),
+              builder: (context, state) => MaterialsScreen(),
             ),
           ],
         ),

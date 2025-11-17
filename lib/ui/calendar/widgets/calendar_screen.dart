@@ -1,296 +1,260 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:table_calendar/table_calendar.dart';
 import '../view_models/calendar_view_model.dart';
 import '../../custom_app_bar/widgets/custom_app_bar.dart';
 
-class CalendarScreen extends StatefulWidget {
-  const CalendarScreen({super.key, required this.viewModel});
-  final CalendarViewModel viewModel;
 
-  @override
-  State<CalendarScreen> createState() => _CalendarScreenState();
-}
-
-class _CalendarScreenState extends State<CalendarScreen> {
+class CalendarScreen extends StatelessWidget {
+  const CalendarScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<CalendarViewModel>(
-      builder: (context, viewModel, child) {
-        final isWide = MediaQuery.of(context).size.width > 800;
-        final theme = Theme.of(context);
+    final viewModel = context.watch<CalendarViewModel>();
 
-        return Scaffold(
-          appBar: CustomAppBar(title: viewModel.title),
-          body: LayoutBuilder(
-            builder: (context, constraints) {
-              return SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: isWide
-                    ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: _buildTaskList(theme)),
-                    const SizedBox(width: 20),
-                    Expanded(child: _buildCalendarSection()),
-                  ],
-                )
-                    : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildTaskList(theme),
-                    const SizedBox(height: 20),
-                    _buildCalendarSection(),
-                  ],
-                ),
-              );
-            },
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      appBar: CustomAppBar(title: viewModel.title),
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+
+          SizedBox(
+            width: 120,
+            child: _buildLeftControls(context, viewModel),
           ),
-        );
-      },
+
+          Expanded(
+            child: _buildCalendar(context, viewModel),
+          ),
+        ],
+      ),
     );
   }
 
-  /// TASK LIST
-  Widget _buildTaskList(ThemeData theme) {
-    final tasks = [
-      {'color': Colors.red, 'title': 'Databases'},
-      {'color': Colors.blue, 'title': 'Cross Programming'},
-      {'color': Colors.orange, 'title': 'Mobile Development'},
-      {'color': Colors.green, 'title': 'English'},
-    ];
+
+  Widget _buildLeftControls(BuildContext context, CalendarViewModel viewModel) {
+    final List<int> years = [2024, 2025, 2026];
+    final List<int> months = List.generate(12, (index) => index + 1);
 
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: theme.cardColor,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: theme.brightness == Brightness.light
-                ? Colors.grey.withOpacity(0.2)
-                : Colors.black26,
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
+      padding: const EdgeInsets.all(8.0),
 
+      decoration: BoxDecoration(
+        border: Border(
+          right: BorderSide(color: Theme.of(context).dividerColor),
+        ),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Tasks',
-            style: GoogleFonts.pangolin(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: theme.textTheme.bodyLarge!.color,
-            ),
+          _buildDropdown(
+            context: context,
+            value: viewModel.selectedYear,
+            items: years.map((year) => DropdownMenuItem(
+              value: year,
+              child: Text(year.toString())
+            )).toList(),
+            onChanged: (val) => viewModel.onYearChanged(val as int?),
           ),
-          const SizedBox(height: 12),
-          ...tasks.map(
-                (task) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(
-                children: [
-                  Container(
-                    width: 14,
-                    height: 14,
-                    decoration: BoxDecoration(
-                      color: task['color'] as Color,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    task['title'] as String,
-                    style: GoogleFonts.pangolin(
-                      fontSize: 18,
-                      color: theme.textTheme.bodyLarge!.color,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          const SizedBox(height: 10),
+
+          _buildDropdown(
+            context: context,
+            value: viewModel.selectedMonth,
+            items: months.map((month) => DropdownMenuItem(
+              value: month,
+
+              child: Text(month.toString().padLeft(2, '0')),
+            )).toList(),
+            onChanged: (val) => viewModel.onMonthChanged(val as int?),
           ),
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildButton('DEL TASK'),
-              _buildButton('ADD TASK'),
-            ],
+          const SizedBox(height: 10),
+
+          _buildDropdown(
+            context: context,
+            value: viewModel.selectedView,
+            items: ["class schedule", "exams", "deadlines"]
+                .map((view) => DropdownMenuItem(
+                      value: view,
+                      child: Text(
+                        view,
+                        style: const TextStyle(fontSize: 12), // Менший шрифт для довгих слів
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ))
+                .toList(),
+            onChanged: (val) => viewModel.onViewChanged(val as String?),
           ),
         ],
       ),
     );
   }
 
-  /// CALENDAR SECTION
-  Widget _buildCalendarSection() {
+  Widget _buildDropdown({
+    required BuildContext context,
+    required dynamic value,
+    required List<DropdownMenuItem> items,
+    required ValueChanged<dynamic> onChanged,
+  }) {
     final theme = Theme.of(context);
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 8.0),
       decoration: BoxDecoration(
-        color: theme.cardColor,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: theme.brightness == Brightness.light
-                ? Colors.grey.withOpacity(0.2)
-                : Colors.black26,
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          /// DROPDOWNS
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _buildDropdown('2025'),
-              _buildDropdown('October'),
-              _buildDropdown('All Tasks'),
-            ],
-          ),
-          const SizedBox(height: 20),
-
-          /// GRID
-          _buildCalendarGrid(),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDropdown(String label) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
+        color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.3),
+        borderRadius: BorderRadius.circular(8.0),
         border: Border.all(color: theme.dividerColor),
       ),
-      child: Row(
-        children: [
-          Text(
-            label,
-            style: GoogleFonts.pangolin(
-              fontSize: 16,
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton(
+          value: value,
+          items: items,
+          onChanged: onChanged,
+          isExpanded: true,
+          icon: Icon(Icons.arrow_drop_down, color: theme.iconTheme.color),
+          style: theme.textTheme.bodyMedium,
+          dropdownColor: theme.cardColor,
+      ),
+    ));
+  }
+
+
+  Widget _buildCalendar(BuildContext context, CalendarViewModel viewModel) {
+    return TableCalendar<CalendarEvent>(
+
+      firstDay: DateTime.utc(2010, 1, 1),
+      lastDay: DateTime.utc(2040, 12, 31),
+      focusedDay: viewModel.focusedDay,
+      locale: 'uk_UA',
+
+
+      startingDayOfWeek: StartingDayOfWeek.monday,
+
+
+      shouldFillViewport: true,
+
+
+      selectedDayPredicate: (day) => isSameDay(viewModel.selectedDay, day),
+      calendarFormat: viewModel.calendarFormat,
+      eventLoader: viewModel.getEventsForDay,
+      onDaySelected: viewModel.onDaySelected,
+      onPageChanged: viewModel.onPageChanged,
+
+      headerVisible: false,
+
+      daysOfWeekStyle: DaysOfWeekStyle(
+        weekendStyle: TextStyle(
+          color: Theme.of(context).colorScheme.error,
+          fontWeight: FontWeight.bold
+        ),
+        weekdayStyle: TextStyle(
+          color: Theme.of(context).colorScheme.onSurface,
+          fontWeight: FontWeight.bold
+        ),
+      ),
+
+      calendarBuilders: CalendarBuilders(
+
+        defaultBuilder: (context, day, focusedDay) {
+          return _buildDayCell(context, day: day);
+        },
+
+        selectedBuilder: (context, day, focusedDay) {
+          return _buildDayCell(
+            context,
+            day: day,
+            backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+            isHighlight: true,
+          );
+        },
+
+        todayBuilder: (context, day, focusedDay) {
+          return _buildDayCell(
+            context,
+            day: day,
+            backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+          );
+        },
+
+        outsideBuilder: (context, day, focusedDay) {
+          return _buildDayCell(
+            context,
+            day: day,
+            isOutside: true,
+          );
+        },
+
+        markerBuilder: (context, day, events) {
+          if (events.isEmpty) return null;
+          return Positioned(
+            right: 4,
+            bottom: 4,
+            child: Text(
+              events.first.title.split(' ')[0],
+              style: TextStyle(
+
+                color: Theme.of(context).colorScheme.primary,
+                fontSize: 10,
+                fontWeight: FontWeight.bold
+              ),
             ),
-          ),
-          const Icon(Icons.arrow_drop_down),
-        ],
+          );
+        },
       ),
     );
   }
 
-  /// FIXED 7x5 GRID CALENDAR
-  Widget _buildCalendarGrid() {
+
+  Widget _buildDayCell(
+    BuildContext context, {
+    required DateTime day,
+    Color? backgroundColor,
+    bool isOutside = false,
+    bool isHighlight = false,
+  }) {
     final theme = Theme.of(context);
-    final days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    final pad = 2; // Padding for October 2025 (starts on Wednesday)
-    final daysInMonth = 31;
-    final eventDays = {
-      5: Colors.redAccent,
-      12: Colors.blueAccent,
-      18: Colors.orangeAccent,
-      22: Colors.greenAccent,
-      30: Colors.purpleAccent,
-    };
 
-    return Column(
-      children: [
-        /// Days header
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: days
-              .map(
-                (d) => Expanded(
-              child: Center(
-                child: Text(
-                  d,
-                  style: GoogleFonts.pangolin(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
-          )
-              .toList(),
+
+
+    final isSunday = day.weekday == DateTime.sunday;
+
+
+    Color textColor;
+    if (isOutside) {
+      textColor = theme.colorScheme.onSurface.withOpacity(0.3);
+    } else if (isHighlight) {
+      textColor = theme.colorScheme.onPrimaryContainer;
+    } else {
+      textColor = theme.colorScheme.onSurface;
+    }
+
+    Color borderColor = theme.colorScheme.outlineVariant;
+
+    if (isSunday && !isOutside) {
+       borderColor = theme.colorScheme.primary.withOpacity(0.5);
+    }
+
+    return Container(
+
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        border: Border.all(
+          color: borderColor,
+          width: 1
         ),
-        const SizedBox(height: 10),
-
-        /// 7x5 grid (responsive)
-        GridView.builder(
-          itemCount: 35,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 7,
-            crossAxisSpacing: 8,
-            mainAxisSpacing: 8,
-          ),
-          itemBuilder: (context, index) {
-            final day = index - pad + 1;
-            if (index < pad || day > daysInMonth) {
-              return Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: theme.dividerColor),
-                ),
-              );
-            }
-            final color = eventDays[day];
-            return Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: theme.dividerColor),
-              ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Text(
-                    '$day',
-                    style: GoogleFonts.pangolin(
-                      fontSize: 16,
-                    ),
-                  ),
-                  if (color != null)
-                    Positioned(
-                      bottom: 6,
-                      child: Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: color,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            );
-          },
-        ),
-      ],
-    );
-  }
-
-  Widget _buildButton(String label) {
-    return ElevatedButton(
-      onPressed: () {},
-      style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
-      child: Text(
-        label,
-        style: GoogleFonts.pangolin(fontSize: 16),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 8.0),
+          child: Text(
+            '${day.day}',
+            style: TextStyle(
+              color: textColor,
+              fontWeight: isHighlight ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
+        ),
       ),
     );
   }

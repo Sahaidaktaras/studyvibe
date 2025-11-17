@@ -1,16 +1,13 @@
 import 'package:flutter/foundation.dart';
-
 import '../../../utils/result.dart';
+import '../../../domain/models/goal/goal.dart';
 
 abstract class GoalsRepository extends ChangeNotifier {
-
-  /// Perform add goal
-  Future<Result<void>> addGoal();
-
-  /// Perform delete goal
-  // Future<Result<void>> funk
-
-  /// Perform edit goal
-  // Future<Result<void>> funk
-
+  List<Goal> get goals;
+  Future<void> fetchGoals();
+  bool get isLoading;
+  Future<Result<void>> addGoal(Goal goal);
+  Future<Result<void>> updateGoal(Goal goal);
+  Future<Result<void>> deleteGoal(String goalId);
+  void toggleSubGoalStatus(String goalId, String subGoalId);
 }

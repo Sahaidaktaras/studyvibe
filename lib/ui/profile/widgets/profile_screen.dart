@@ -5,11 +5,11 @@ import '../view_models/profile_view_model.dart';
 import '../../custom_app_bar/widgets/custom_app_bar.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, required this.viewModel});
-  final ProfileViewModel viewModel;
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.read<ProfileViewModel>();
     return Consumer<ProfileViewModel>(
       builder: (context, viewModel, child) {
         final isWide = MediaQuery.of(context).size.width > 800;

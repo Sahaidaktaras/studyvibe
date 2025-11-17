@@ -8,12 +8,11 @@ import '../../../config/assets.dart';
 import '../../custom_app_bar/widgets/custom_app_bar.dart';
 
 class StudSpaceScreen extends StatelessWidget {
-  const StudSpaceScreen({super.key, required this.viewModel});
-
-  final StudSpaceViewModel viewModel;
+  const StudSpaceScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<StudSpaceViewModel>();
     return Consumer<StudSpaceViewModel>(
       builder: (context, viewModel, child) {
         return Scaffold(

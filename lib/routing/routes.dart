@@ -9,6 +9,7 @@ abstract final class AppRoutes {
   ///home
   static const String home = '/';
   static const String add_goal= '/add_goal';
+  static const String goal_details = 'goal-details';
 
 
   static const String calendar = '/calendar';

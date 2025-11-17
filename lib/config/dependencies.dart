@@ -1,6 +1,6 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
-import 'package:studyvibe/data/services/shared_preferences_service.dart';
+
 
 // repositories
 import '../data/repositories/auth/auth_repository.dart';
@@ -11,6 +11,7 @@ import '../data/repositories/goals/goals_repository_dev.dart';
 
 // services
 import '../data/services/local/local_data_service.dart';
+import 'package:studyvibe/data/services/shared_preferences_service.dart';
 
 // view models
 import '../ui/home/view_models/home_view_model.dart';
@@ -26,24 +27,28 @@ import '../ui/core/themes/switcher_theme.dart';
 
 List<SingleChildWidget> get providersLocal {
   return [
-    Provider<SharedPreferencesService>(
-      create: (_) => SharedPreferencesService(),
+    Provider<LocalDataService>(
+      create: (_) => LocalDataService(),
     ),
     ChangeNotifierProvider<AuthRepository>(
       create: (_) => AuthRepositoryDev(),
     ),
+    ChangeNotifierProvider<GoalsRepository>(
+      create: (context) {
+        final service = context.read<LocalDataService>();
+        return GoalRepositoryDev(service)..fetchGoals();
+      },
+    ),
     ChangeNotifierProvider(create: (_) => SignupViewModel(authRepository: AuthRepositoryDev())),
     ChangeNotifierProvider(create: (_) => LoginViewModel(authRepository: AuthRepositoryDev())),
-    ChangeNotifierProvider(create: (_) => HomeViewModel()),
+    ChangeNotifierProvider(create: (context) => HomeViewModel(context.read<GoalsRepository>())),
     ChangeNotifierProvider(create: (_) => CalendarViewModel()),
     ChangeNotifierProvider(create: (_) => SettingsViewModel(authRepository: AuthRepositoryDev())),
     ChangeNotifierProvider(create: (_) => StudSpaceViewModel()),
     ChangeNotifierProvider(create: (_) => MaterialsViewModel()),
     ChangeNotifierProvider(create: (_) => ProfileViewModel()),
     ChangeNotifierProvider(create: (_) => ThemeNotifier()),
-    ChangeNotifierProvider<GoalsRepository>(
-      create: (_) => GoalsRepositoryDev(),
-    ),
+
   ];
 }
 
@@ -76,15 +81,19 @@ List<SingleChildWidget> get providersOnline {
       ),
       update: (_, authRepo, __) => LoginViewModel(authRepository: authRepo),
     ),
-    ChangeNotifierProvider(create: (_) => HomeViewModel()),
-    ChangeNotifierProvider(create: (_) => CalendarViewModel()),
+    ChangeNotifierProvider<GoalsRepository>(
+      create: (context) {
+        final service = context.read<LocalDataService>();
+        return GoalRepositoryDev(service)..fetchGoals();
+      },
+    ),
 
+    ChangeNotifierProvider(create: (_) => CalendarViewModel()),
+    ChangeNotifierProvider(create: (context) => HomeViewModel(context.read<GoalsRepository>())),
     ChangeNotifierProvider(create: (_) => StudSpaceViewModel()),
     ChangeNotifierProvider(create: (_) => MaterialsViewModel()),
     ChangeNotifierProvider(create: (_) => ProfileViewModel()),
-    ChangeNotifierProvider<GoalsRepository>(
-      create: (_) => GoalsRepositoryDev(),
-    ),
+
     ChangeNotifierProxyProvider<SharedPreferencesService, ThemeNotifier>(
       create: (context) => ThemeNotifier(
         sharedPreferencesService: context.read<SharedPreferencesService>(),
