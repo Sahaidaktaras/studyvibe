@@ -12,11 +12,10 @@ import 'data/services/shared_preferences_service.dart';
 import 'ui/core/themes/theme.dart';
 
 
-
 void main() {
 
-  //staging.main();
-  development.main();
+  staging.main();
+  //development.main();
 }
 
 class MainApp extends StatefulWidget {

@@ -10,6 +10,7 @@ import 'result.dart';
 
 typedef CommandAction0<T> = Future<Result<T>> Function();
 typedef CommandAction1<T, A> = Future<Result<T>> Function(A);
+typedef CommandAction2<T, A, B> = Future<Result<T>> Function(A, B);
 
 /// Facilitates interaction with a ViewModel.
 ///
@@ -42,6 +43,16 @@ abstract class Command<T> extends ChangeNotifier {
 
   /// Get last action result
   Result? get result => _result;
+  /// true if action completed with error (Це булеве значення!)
+  bool get isError => _result is Error; // Краще перейменувати на isError для ясності, але можна залишити error
+
+  /// Додаємо цей геттер, щоб отримати САМУ помилку
+  Object? get errorObject {
+    if (_result is Error) {
+      return (_result as Error); // Припускаємо, що клас Error має поле error або exception
+    }
+    return null;
+  }
 
   /// Clear last action result
   void clearResult() {
@@ -94,4 +105,17 @@ class Command1<T, A> extends Command<T> {
   Future<void> execute(A argument) async {
     await _execute(() => _action(argument));
   }
+}
+class Command2<T, A, B> extends Command<T> {
+  Command2(this._action);
+
+  final CommandAction2<T, A, B> _action;
+
+  /// Executes the action with the arguments.
+  Future<void> execute(A argument1, B argument2) async {
+
+    await _execute(() => _action(argument1, argument2));
+  }
+
+
 }

@@ -1,13 +1,24 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'user.dart';
 
-
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
 
 _$UserImpl _$$UserImplFromJson(Map<String, dynamic> json) => _$UserImpl(
-  name: json['name'] as String,
-  picture: json['picture'] as String,
-  about: json['about'] as String,
-);
+      id: json['id'] as String,
+      firstName: json['firstName'] as String,
+      lastName: json['lastName'] as String,
+      about: json['about'] as String?,
+      picture: json['picture'] as String?,
+    );
 
 Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
-    <String, dynamic>{'name': instance.name, 'picture': instance.picture};
+    <String, dynamic>{
+      'id': instance.id,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+      'about': instance.about,
+      'picture': instance.picture,
+    };

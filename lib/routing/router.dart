@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:studyvibe/ui/home/widgets/add_goal.screen.dart';
 import 'package:studyvibe/ui/settings/view_models/settings_view_model.dart';
 import 'package:studyvibe/ui/settings/widgets/settings_screen.dart';
 import '../data/repositories/auth/auth_repository.dart';
@@ -11,6 +12,8 @@ import '../ui/auth/signup/widgets/signup_screen.dart';
 import '../ui/auth/signup/view_models/signup_view_model.dart';
 import '../ui/home/widgets/home_screen.dart';
 import '../ui/home/widgets/goal_details_screen.dart';
+import '../ui/home/widgets/add_goal.screen.dart';
+import '../ui/home/view_models/add_goal_view_model.dart';
 import '../ui/home/view_models/home_view_model.dart';
 import '../ui/calendar/widgets/calendar_screen.dart';
 import '../ui/calendar/view_models/calendar_view_model.dart';
@@ -26,7 +29,7 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
   initialLocation: AppRoutes.home,
   debugLogDiagnostics: true,
   redirect: _redirect,
-  refreshListenable: authRepository,
+  //refreshListenable: authRepository,
   routes: [
 
     GoRoute(
@@ -37,7 +40,7 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
     ),
     GoRoute(
       path: AppRoutes.singup,
-      builder: (context, state) => SignupScreen(viewModel: context.read<SignupViewModel>()),
+      builder: (context, state) => SignupScreen(),
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
@@ -57,6 +60,14 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
                     final goalId = state.pathParameters['goalId']!;
                     return GoalDetailsScreen(goalId: goalId);
                   },
+
+                ),
+                GoRoute(
+                  // Шлях має бути 'add_goal' (без 'goal/'), щоб утворився /home/add_goal
+                  path: AppRoutes.add_goal,
+                  name: AppRoutes.add_goal,
+                  // Оскільки VM читається через context.watch, передавати його не потрібно
+                  builder: (context, state) => AddGoalScreen(),
                 ),
               ],
             ),

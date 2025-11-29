@@ -3,6 +3,7 @@ import 'package:logging/logging.dart';
 import '../../../utils/result.dart';
 import '../../services/shared_preferences_service.dart';
 import 'auth_repository.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class AuthRepositoryFirebase extends AuthRepository {
   AuthRepositoryFirebase({
@@ -135,7 +136,17 @@ class AuthRepositoryFirebase extends AuthRepository {
     }
   }
 
+// В AuthRepositoryFirebase
 
+  Future<void> _saveUserData(User user, String firstName, String lastName) async {
+    await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+      'user_id': user.uid,
+      'first_name': firstName,
+      'last_name': lastName,
+      'email': user.email,
+      'about_me': '', // Початкове значення
+    });
+  }
   @override
   Future<Result<void>> logout() async {
     try {
@@ -149,7 +160,7 @@ class AuthRepositoryFirebase extends AuthRepository {
       _log.severe('Error during logout: $e');
       return Result.error2(e.toString());
     } finally {
-      notifyListeners();
+      return Result.ok('Sucesfully logout');
     }
   }
 

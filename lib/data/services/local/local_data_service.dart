@@ -1,4 +1,4 @@
-
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import '../../../config/assets.dart';
@@ -10,10 +10,12 @@ class LocalDataService {
 
   User getUser() {
     return const User(
-      name: 'Sofie',
       // For demo purposes we use a local asset
       picture: 'assets/user.jpg',
       about: 'dont give up',
+      id: '',
+      firstName: 'Sofie',
+      lastName: 'Yurchenko',
     );
   }
 
@@ -32,7 +34,10 @@ Future<List<Goal>> getGoals() async {
           title: 'Підціль ${subIndex + 1} для Головної цілі ${index + 1}',
           isCompleted: subIndex % 2 == 0,
         );
+
       }),
+        deadline: DateTime.now(),
+        isCompleted: false,
     );
   });
 }}

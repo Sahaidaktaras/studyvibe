@@ -8,4 +8,22 @@ class SubGoal {
     required this.title,
     this.isCompleted = false,
   });
+
+  factory SubGoal.fromMap(Map<String, dynamic> map) {
+    return SubGoal(
+      id: map['id'] as String,
+      title: map['title'] as String,
+      isCompleted: map['isCompleted'] as bool,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'title': title,
+      'isCompleted': isCompleted,
+    };
+  }
 }
+
+

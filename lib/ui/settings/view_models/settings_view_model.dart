@@ -54,6 +54,7 @@ class SettingsViewModel with ChangeNotifier {
     final result = await _authRepository.logout();
     if (result.isOk && context.mounted) {
       context.go('/login');
+      notifyListeners();
     }
   }
 }

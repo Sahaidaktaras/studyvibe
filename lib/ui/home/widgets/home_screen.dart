@@ -49,7 +49,7 @@ class HomeScreen extends StatelessWidget {
                           style: GoogleFonts.roboto(
                             fontSize: 14,
                             fontStyle: FontStyle.italic,
-                            color: Colors.black87,
+
                           ),
                         ),
                       ),
@@ -70,12 +70,12 @@ class HomeScreen extends StatelessWidget {
                       decoration: subGoal.isCompleted
                           ? TextDecoration.lineThrough
                           : TextDecoration.none,
-                      color: subGoal.isCompleted ? Colors.grey : Colors.black,
+
                     ),
                   ),
                   value: subGoal.isCompleted,
                   onChanged: (bool? newValue) {
-                    viewModel.toggleSubGoalStatus(goal.id, subGoal.id);
+                    viewModel.toggleSubGoal(goal.id, subGoal.id);
                   },
                   controlAffinity: ListTileControlAffinity.leading,
                 );

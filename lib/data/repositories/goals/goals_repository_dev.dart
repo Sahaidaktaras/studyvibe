@@ -3,69 +3,66 @@ import 'goals_repository.dart';
 import '../../services/local/local_data_service.dart';
 import '../../../utils/result.dart'; // Ваш клас Result
 
-class GoalRepositoryDev extends GoalsRepository {
+class GoalRepositoryDev implements GoalsRepository {
   final LocalDataService _localDataService;
+
+
+  List<Goal> _goalsCache = [];
 
   GoalRepositoryDev(this._localDataService);
 
-  List<Goal> _goals = [];
-  bool _isLoading = false;
   @override
-  List<Goal> get goals => _goals;
-  @override
-  bool get isLoading => _isLoading;
-
-  @override
-  Future<void> fetchGoals() async {
-    _isLoading = true;
-    notifyListeners();
-
+  Future<Result<List<Goal>>> fetchGoals() async {
     try {
-      _goals = await _localDataService.getGoals();
+      final goals = await _localDataService.getGoals();
+      _goalsCache = goals;
+      return Result.ok(_goalsCache);
     } catch (e) {
-      _goals = [];
-    }
-
-    _isLoading = false;
-    notifyListeners();
-  }
-
-  @override
-  void toggleSubGoalStatus(String goalId, String subGoalId) {
-    try {
-      final goal = _goals.firstWhere((g) => g.id == goalId);
-      final subGoal = goal.subGoals.firstWhere((sg) => sg.id == subGoalId);
-      subGoal.isCompleted = !subGoal.isCompleted;
-
-      notifyListeners();
-    } catch (e) {
-      Result.error2("Помилка в toggleSubGoalStatus: $e");
+      return Result.error2(Exception("Помилка завантаження: $e"));
     }
   }
 
-  //proxy
+
   @override
   Future<Result<void>> addGoal(Goal goal) async {
-    _goals.insert(0, goal);
-    notifyListeners();
-
-    return Result.ok(null);
+    try {
+      _goalsCache.insert(0, goal);
+      return Result.ok(null);
+    } catch (e) {
+      return Result.error2(Exception("Не вдалося додати ціль"));
+    }
   }
 
   @override
   Future<Result<void>> updateGoal(Goal goal) async {
-    final index = _goals.indexWhere((g) => g.id == goal.id);
-    if (index != -1) {
-      _goals[index] = goal;
-      notifyListeners();
-      return Result.ok(null);
+    try {
+      final index = _goalsCache.indexWhere((g) => g.id == goal.id);
+      if (index != -1) {
+        _goalsCache[index] = goal;
+        // _localDataService.saveGoals(_goalsCache); // Зберігаємо
+        return Result.ok(null);
+      }
+      return Result.error2(Exception("Ціль не знайдено"));
+    } catch (e) {
+      return Result.error2(Exception("Помилка оновлення: $e"));
     }
-    return Result.error2(Exception("Ціль не знайдено"));
   }
+
   @override
   Future<Result<void>> deleteGoal(String goalId) async {
-    _goals.removeWhere((g) => g.id == goalId);
-    notifyListeners();
-    return Result.ok(null);
+    try {
+      _goalsCache.removeWhere((g) => g.id == goalId);
+      // _localDataService.saveGoals(_goalsCache); // Зберігаємо
+      return Result.ok(null);
+    } catch (e) {
+      return Result.error2(Exception("Помилка видалення"));
+    }
   }
+
+  @override
+  Stream<List<Goal>> getGoalsStream() {
+    // TODO: implement getGoalsStream
+    throw UnimplementedError();
+  }
+
 }

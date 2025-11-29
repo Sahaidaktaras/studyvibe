@@ -20,19 +20,20 @@ dependencies:
   firebase_core: ^3.4.0
   firebase_crashlytics: ^4.1.2
   firebase_auth: ^5.3.0
+  cloud_firestore: ^5.4.4
   shared_preferences: ^2.3.2
   cached_network_image: ^3.3.1
   table_calendar: ^3.0.0
+  uuid: ^4.3.1
   #intl: ^0.19.0
 
 flutter_launcher_icons:
-  android: true               # Вказуємо, що генеруємо для Android
-  ios: false                  # Можна одразу вимкнути iOS, якщо не потрібно
-  image_path: "assets/images/icon.png" # Шлях до твоєї головної іконки
-  min_sdk_android: 21         # Мінімальна версія SDK (зазвичай 21)
+  android: true
+  ios: false
+  image_path: "assets/images/icon.png"
+  min_sdk_android: 21
 
-  # Для нових версій Android (8.0+) рекомендується використовувати адаптивні іконки
-  # Вони складаються з фону та переднього плану
+
   adaptive_icon_background: "#FFFFFF" # Колір фону (або шлях до зображення)
   adaptive_icon_foreground: "assets/images/icon.png" # Іконка без фону
 
@@ -42,6 +43,8 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   flutter_launcher_icons: "^0.13.1"
   freezed: ^2.4.4
+  build_runner: ^2.5.4
+  json_serializable: ^6.9.5
 
 flutter:
   uses-material-design: true

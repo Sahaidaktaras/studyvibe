@@ -14,11 +14,15 @@ class GoalDetailsScreen extends StatelessWidget {
 
     final viewModel = context.watch<HomeViewModel>();
 
-    final goal = viewModel.goals.firstWhere(
-          (g) => g.id == goalId,
-      orElse: () => throw Exception("Goal not found"),
+    final goal = viewModel.goals.where((g) => g.id == goalId).firstOrNull;
 
-    );
+// Якщо ціль не знайдено (наприклад, видалена) — показуємо помилку або пустий екран
+    if (goal == null) {
+      return Scaffold(
+        appBar: CustomAppBar(title: "Помилка"),
+        body: Center(child: Text("Ціль не знайдена або була видалена")),
+      );
+    }
 
     return Scaffold(
 
@@ -64,12 +68,12 @@ class GoalDetailsScreen extends StatelessWidget {
                         decoration: subGoal.isCompleted
                             ? TextDecoration.lineThrough
                             : TextDecoration.none,
-                        color: subGoal.isCompleted ? Colors.grey : Colors.black,
+
                       ),
                     ),
                     value: subGoal.isCompleted,
                     onChanged: (bool? newValue) {
-                      viewModel.toggleSubGoalStatus(goal.id, subGoal.id);
+                      viewModel.toggleSubGoal(goal.id, subGoal.id);
                     },
                     controlAffinity: ListTileControlAffinity.leading,
                   ),
