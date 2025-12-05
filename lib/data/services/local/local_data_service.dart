@@ -16,6 +16,7 @@ class LocalDataService {
       id: '',
       firstName: 'Sofie',
       lastName: 'Yurchenko',
+      email: 'dsfgsdg@gmail.com',
     );
   }
 

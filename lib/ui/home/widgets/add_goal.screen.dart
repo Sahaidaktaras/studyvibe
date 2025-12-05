@@ -21,12 +21,19 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
 
   @override
   void initState() {
+
     super.initState();
+    final viewModel = context.read<AddGoalViewModel>();
+    if (viewModel.addGoalCommand.completed || viewModel.addGoalCommand.error) {
+      viewModel.addGoalCommand.clearResult();
+
+    }
     _titleController = TextEditingController();
     _descriptionController = TextEditingController();
     _subGoalController = TextEditingController(); // Ініціалізація
   }
-
+void onViewModelListener(){}
+  
   @override
   void dispose() {
     _titleController.dispose();
@@ -46,7 +53,7 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
         if (viewModel.addGoalCommand.completed) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (context.mounted) context.pop();
-          //  viewModel.addGoalCommand.clearResult();
+           viewModel.addGoalCommand.clearResult();
           });
         }
         if (viewModel.addGoalCommand.error ) {
@@ -60,7 +67,7 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
               ),
             );
 
-           // viewModel.addGoalCommand.clearResult();
+           viewModel.addGoalCommand.clearResult();
           });
         }
 

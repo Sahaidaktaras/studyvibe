@@ -20,8 +20,8 @@ class _SignupScreenState extends State<SignupScreen> {
   late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
   late final TextEditingController _repeatPasswordController;
-  late final TextEditingController _firstNameController; // Замість userName
-  late final TextEditingController _lastNameController;  // Нове поле
+  late final TextEditingController _firstNameController;
+  late final TextEditingController _lastNameController;
   late final TextEditingController _aboutController;
 
   @override

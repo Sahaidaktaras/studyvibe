@@ -1,3 +1,5 @@
+import 'package:studyvibe/domain/models/user/user.dart';
+
 /// Клас-обгортка для результатів операцій (успіх або помилка)
 sealed class Result<T> {
   const Result();
@@ -7,6 +9,8 @@ sealed class Result<T> {
 
   T? get value => this is Ok<T> ? (this as Ok<T>).value : null;
   Object? get error => this is Err<T> ? (this as Err<T>).error : null;
+
+
 
   static Result<T> ok<T>(T value) => Ok(value);
   static Result<T> error2<T>(Object error) => Err(error);

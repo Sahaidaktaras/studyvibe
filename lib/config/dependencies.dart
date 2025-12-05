@@ -88,15 +88,15 @@ List<SingleChildWidget> get providersLocal {
     ),
     ChangeNotifierProvider(create: (_) => StudSpaceViewModel()),
     ChangeNotifierProvider(create: (_) => MaterialsViewModel()),
-    ChangeNotifierProvider(create: (_) => ProfileViewModel()),
+    ChangeNotifierProvider(create: (context) => ProfileViewModel(
+        userRepository:context.read<UserRepository>())),
     ChangeNotifierProvider(create: (_) => ThemeNotifier()),
   ];
 }
 
-// --- Онлайн режим ---
+
 List<SingleChildWidget> get providersOnline {
   return [
-    // --- SERVICES & REPOSITORIES (Data Layer) ---
     Provider<SharedPreferencesService>(
       create: (_) => SharedPreferencesService(),
     ),
@@ -144,11 +144,12 @@ List<SingleChildWidget> get providersOnline {
       ),
     ),
 
-    // Others
+
     ChangeNotifierProvider(create: (_) => CalendarViewModel()),
     ChangeNotifierProvider(create: (_) => StudSpaceViewModel()),
     ChangeNotifierProvider(create: (_) => MaterialsViewModel()),
-    ChangeNotifierProvider(create: (_) => ProfileViewModel()),
+    ChangeNotifierProvider(create: (context) => ProfileViewModel(
+        userRepository:context.read<UserRepository>())..loadUserProfile()),
 
     // Theme/Settings
     ChangeNotifierProvider(

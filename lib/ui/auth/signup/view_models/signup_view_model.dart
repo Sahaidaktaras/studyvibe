@@ -68,6 +68,7 @@ class SignupViewModel with ChangeNotifier {
       if (uid != null) {
         final newUser = User(
           id: uid,
+          email: data.email,
           firstName: data.firstName,
           lastName: data.lastName,
           about: null,   // Поки пусті поля

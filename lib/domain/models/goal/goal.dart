@@ -8,7 +8,7 @@ class Goal {
   final DateTime deadline;
   final bool isCompleted;
   final List<SubGoal> subGoals;
-  final String? userId; // Додаємо, щоб знати чия це ціль
+  final String? userId;
 
   Goal({
     required this.id,
@@ -23,14 +23,12 @@ class Goal {
   // З Firestore
   factory Goal.fromMap(Map<String, dynamic> map, String documentId) {
     return Goal(
-      id: documentId, // ID беремо з назви документа, а не з поля всередині
+      id: documentId,
       userId: map['user_id'],
       title: map['title'] ?? '',
       description: map['description'] ?? '',
-      // Firestore зберігає дату як Timestamp
       deadline: (map['deadline'] as Timestamp).toDate(),
       isCompleted: map['isCompleted'] ?? false,
-      // Мапимо список підцілей
       subGoals: (map['subGoals'] as List<dynamic>?)
           ?.map((e) => SubGoal.fromMap(e as Map<String, dynamic>))
           .toList() ??
@@ -44,9 +42,8 @@ class Goal {
       'user_id': userId,
       'title': title,
       'description': description,
-      'deadline': Timestamp.fromDate(deadline), // Конвертуємо в Timestamp
+      'deadline': Timestamp.fromDate(deadline),
       'isCompleted': isCompleted,
-      // Конвертуємо список об'єктів у список Map
       'subGoals': subGoals.map((sg) => sg.toMap()).toList(),
     };
   }

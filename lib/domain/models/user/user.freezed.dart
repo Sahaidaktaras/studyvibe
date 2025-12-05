@@ -21,6 +21,7 @@ User _$UserFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$User {
   String get id => throw _privateConstructorUsedError;
+  String get email => throw _privateConstructorUsedError; // <--- ДОДАНО
   String get firstName => throw _privateConstructorUsedError;
   String get lastName => throw _privateConstructorUsedError;
   String? get about => throw _privateConstructorUsedError;
@@ -42,6 +43,7 @@ abstract class $UserCopyWith<$Res> {
   @useResult
   $Res call(
       {String id,
+      String email,
       String firstName,
       String lastName,
       String? about,
@@ -64,6 +66,7 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
   @override
   $Res call({
     Object? id = null,
+    Object? email = null,
     Object? firstName = null,
     Object? lastName = null,
     Object? about = freezed,
@@ -73,6 +76,10 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
               as String,
       firstName: null == firstName
           ? _value.firstName
@@ -103,6 +110,7 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
   @useResult
   $Res call(
       {String id,
+      String email,
       String firstName,
       String lastName,
       String? about,
@@ -122,6 +130,7 @@ class __$$UserImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
+    Object? email = null,
     Object? firstName = null,
     Object? lastName = null,
     Object? about = freezed,
@@ -131,6 +140,10 @@ class __$$UserImplCopyWithImpl<$Res>
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
               as String,
       firstName: null == firstName
           ? _value.firstName
@@ -158,6 +171,7 @@ class __$$UserImplCopyWithImpl<$Res>
 class _$UserImpl implements _User {
   const _$UserImpl(
       {required this.id,
+      required this.email,
       required this.firstName,
       required this.lastName,
       this.about,
@@ -169,6 +183,9 @@ class _$UserImpl implements _User {
   @override
   final String id;
   @override
+  final String email;
+// <--- ДОДАНО
+  @override
   final String firstName;
   @override
   final String lastName;
@@ -179,7 +196,7 @@ class _$UserImpl implements _User {
 
   @override
   String toString() {
-    return 'User(id: $id, firstName: $firstName, lastName: $lastName, about: $about, picture: $picture)';
+    return 'User(id: $id, email: $email, firstName: $firstName, lastName: $lastName, about: $about, picture: $picture)';
   }
 
   @override
@@ -188,6 +205,7 @@ class _$UserImpl implements _User {
         (other.runtimeType == runtimeType &&
             other is _$UserImpl &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.email, email) || other.email == email) &&
             (identical(other.firstName, firstName) ||
                 other.firstName == firstName) &&
             (identical(other.lastName, lastName) ||
@@ -199,7 +217,7 @@ class _$UserImpl implements _User {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, id, firstName, lastName, about, picture);
+      Object.hash(runtimeType, id, email, firstName, lastName, about, picture);
 
   /// Create a copy of User
   /// with the given fields replaced by the non-null parameter values.
@@ -220,6 +238,7 @@ class _$UserImpl implements _User {
 abstract class _User implements User {
   const factory _User(
       {required final String id,
+      required final String email,
       required final String firstName,
       required final String lastName,
       final String? about,
@@ -229,6 +248,8 @@ abstract class _User implements User {
 
   @override
   String get id;
+  @override
+  String get email; // <--- ДОДАНО
   @override
   String get firstName;
   @override

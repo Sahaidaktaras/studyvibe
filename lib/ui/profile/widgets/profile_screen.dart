@@ -9,10 +9,50 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.read<ProfileViewModel>();
+    // Consumer слухає зміни у ViewModel і перебудовує builder, коли викликається notifyListeners
     return Consumer<ProfileViewModel>(
       builder: (context, viewModel, child) {
-        final isWide = MediaQuery.of(context).size.width > 800;
+
+        // 1. СТАН ЗАВАНТАЖЕННЯ
+        if (viewModel.isLoading) {
+          return Scaffold(
+            appBar: CustomAppBar(title: viewModel.title),
+            body: const Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        // 2. СТАН ПОМИЛКИ
+        if (viewModel.errorMessage != null) {
+          return Scaffold(
+            appBar: CustomAppBar(title: viewModel.title),
+            body: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                  const SizedBox(height: 16),
+                  Text("Error: ${viewModel.errorMessage}"),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: viewModel.loadUserProfile,
+                    child: const Text("Retry"),
+                  )
+                ],
+              ),
+            ),
+          );
+        }
+
+        // 3. СТАН ДАНИХ (Юзер завантажений)
+        final user = viewModel.user;
+
+        // Перестраховка, якщо завантаження завершилось, але юзера чомусь немає
+        if (user == null) {
+          return Scaffold(
+            appBar: CustomAppBar(title: viewModel.title),
+            body: const Center(child: Text("User not found")),
+          );
+        }
 
         return Scaffold(
           appBar: CustomAppBar(title: viewModel.title),
@@ -28,17 +68,36 @@ class ProfileScreen extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        const CircleAvatar(radius: 32),
+                        // Аватар: якщо є URL картинки, показуємо її, інакше - літери
+                        CircleAvatar(
+                          radius: 32,
+                          backgroundImage: user.picture != null && user.picture!.isNotEmpty
+                              ? NetworkImage(user.picture!)
+                              : null,
+                          child: (user.picture == null || user.picture!.isEmpty)
+                              ? Text(
+                            user.firstName[0].toUpperCase(), // Перша літера імені
+                            style: const TextStyle(fontSize: 24),
+                          )
+                              : null,
+                        ),
                         const SizedBox(width: 12),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("Sahaidak Taras",
+                            // Ім'я з бази даних
+                            Text(
+                                viewModel.fullName,
                                 style: GoogleFonts.pangolin(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold)),
-                            Text('"Don\'t give up"',
-                                style: GoogleFonts.pangolin(fontSize: 14)),
+
+                            // "Про себе" з бази даних
+                            Text(
+                                user.about != null && user.about!.isNotEmpty
+                                    ? user.about!
+                                    : '',
+                                style: GoogleFonts.pangolin(fontSize: 14, fontStyle: FontStyle.italic)),
                           ],
                         )
                       ],
@@ -58,22 +117,31 @@ class ProfileScreen extends StatelessWidget {
 
                     const SizedBox(height: 20),
 
-                    // ---- ACHIEVEMENTS ----
+                    // ---- ACHIEVEMENTS (Поки статика або треба брати з GoalsRepository) ----
                     Text("ACHIEVEMENTS:",
                         style: GoogleFonts.pangolin(
                             fontSize: 18, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 12),
-                    Text("3. I AM NOT FROM bRITAN",
+                    // Тут можна додати логіку відображення виконаних цілей пізніше
+                    Text("0 goals completed yet",
                         style: GoogleFonts.pangolin(fontSize: 16)),
                     const SizedBox(height: 25),
 
-                    // ---- GOALS ----
-                    Text("MY GOALS:",
+                    // ...
+                    Text("MY EMAIL:",
                         style: GoogleFonts.pangolin(
                             fontSize: 18, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 12),
-                    Text("3. I AM NOT FROM bRITAN",
+
+                    // ВИВОДИМО EMAIL
+                    Text(user.email, // <--- Тепер це поле є в моделі
                         style: GoogleFonts.pangolin(fontSize: 16)),
+
+                    const SizedBox(height: 8),
+
+                    // Text("User ID: ${user.id}",
+                    //     style: GoogleFonts.pangolin(fontSize: 12, color: Colors.grey)),
+
                   ],
                 ),
               ),

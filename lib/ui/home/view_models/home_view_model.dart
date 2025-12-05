@@ -2,18 +2,13 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import '../../../../domain/models/goal/goal.dart';
 import '../../../../data/repositories/goals/goals_repository.dart';
-import '../widgets/goal_details_screen.dart';
 import 'package:flutter/foundation.dart';
-import '../../../domain/models/goal/goal.dart';
-import '../../../utils/result.dart';
 
 
 class HomeViewModel extends ChangeNotifier {
   final GoalsRepository _repository;
 
-  HomeViewModel(this._repository) {
-    _subscribeToGoals();
-  }
+  HomeViewModel(this._repository) ;
 
   List<Goal> _goals = [];
   bool _isLoading = true;
@@ -26,25 +21,27 @@ class HomeViewModel extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
-  void _subscribeToGoals() {
+  void startListeningToUserGoals() {
+    _goalsSubscription?.cancel();
+
     _isLoading = true;
     notifyListeners();
 
-    // Слухаємо потік
     _goalsSubscription = _repository.getGoalsStream().listen(
           (updatedGoals) {
-        // Цей код спрацьовує ЩОРАЗУ, коли в базі щось змінюється
         _goals = updatedGoals;
         _isLoading = false;
-        notifyListeners(); // Оновлюємо UI
+        notifyListeners();
       },
       onError: (error) {
-        print("Stream Error: $error");
+        print("Stream error: $error");
+        _goals = [];
         _isLoading = false;
         notifyListeners();
       },
     );
   }
+  
   @override
   void dispose() {
     _goalsSubscription?.cancel();
@@ -54,7 +51,7 @@ class HomeViewModel extends ChangeNotifier {
   Future<void> loadGoals() async {
     _isLoading = true;
     _errorMessage = null;
-    notifyListeners(); // Сповіщаємо UI: "Почалося завантаження"
+    notifyListeners();
 
     final result = await _repository.fetchGoals();
 
@@ -66,45 +63,36 @@ class HomeViewModel extends ChangeNotifier {
       _errorMessage = result.error?.toString();
     }
 
-    notifyListeners(); // Сповіщаємо UI: "Дані прийшли (або помилка)"
+    notifyListeners();
   }
 
-  // Додавання
   Future<void> addGoal(Goal goal) async {
-    // Оптимістичне оновлення (можна додати в список одразу, а потім відкотити якщо помилка)
-    // Або чесний flow:
+
     final result = await _repository.addGoal(goal);
 
     if (result.isOk) {
-      _goals.insert(0, goal); // Оновлюємо локальний список у VM
+      _goals.insert(0, goal);
       notifyListeners();
     } else {
-      // Обробити помилку (показати SnackBar тощо)
+
     }
   }
 
-  // Логіка toggleSubGoalStatus переїхала сюди або у сам віджет, який викликає updateGoal
   Future<void> toggleSubGoal(String goalId, String subGoalId) async {
-    // 1. Знаходимо ціль локально
     final goalIndex = _goals.indexWhere((g) => g.id == goalId);
     if (goalIndex == -1) return;
-
     var goal = _goals[goalIndex];
-
-    // 2. Змінюємо стан підцілі (бажано, щоб Goal був immutable і мав метод copyWith, але припустимо мутабельність)
     final subGoal = goal.subGoals.firstWhere((sg) => sg.id == subGoalId);
     subGoal.isCompleted = !subGoal.isCompleted;
 
-    notifyListeners(); // Миттєво оновлюємо UI (Optimistic UI)
+    notifyListeners();
 
-    // 3. Відправляємо зміни в репозиторій
+    // відправляємо зміни в репозиторій
     final result = await _repository.updateGoal(goal);
 
     if (!result.isOk) {
-      // Якщо помилка — відкочуємо зміни
       subGoal.isCompleted = !subGoal.isCompleted;
       notifyListeners();
-      // Тут можна встановити повідомлення про помилку
     }
   }
 

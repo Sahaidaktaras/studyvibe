@@ -4,10 +4,10 @@ part 'user.g.dart';
 
 @freezed
 class User with _$User {
-  // Додаємо explicitToJson: true, щоб вкладені об'єкти (якщо будуть) правильно серіалізувалися
   @JsonSerializable(explicitToJson: true)
   const factory User({
     required String id,
+    required String email,
     required String firstName,
     required String lastName,
     String? about,
