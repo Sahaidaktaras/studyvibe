@@ -1,4 +1,3 @@
-import 'package:studyvibe/domain/models/user/user.dart';
 
 /// Клас-обгортка для результатів операцій (успіх або помилка)
 sealed class Result<T> {

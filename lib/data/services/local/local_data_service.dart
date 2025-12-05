@@ -1,7 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'dart:convert';
-import 'package:flutter/services.dart';
-import '../../../config/assets.dart';
 import '../../../../domain/models/goal/goal.dart';
 import '../../../../domain/models/goal/sub_goal.dart';
 import '../../../domain/models/user/user.dart';

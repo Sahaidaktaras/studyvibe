@@ -149,7 +149,6 @@ void onViewModelListener(){}
                           final subGoal = viewModel.subGoals[index];
                           return Container(
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.3),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: ListTile(
